@@ -179,6 +179,7 @@ a:hover svg.arr,button:hover svg.arr{transform:translate(3px,0);}
 /* ── HOW I HELP ──────────────────────────────────── */
 #help{padding:6rem 3.5rem;border-bottom:1px solid var(--border);}
 .help-head{text-align:center;max-width:720px;margin:0 auto 3.5rem;}
+.help-grid{max-width:1080px;margin:0 auto;}
 .help-eyebrow{display:flex;align-items:center;justify-content:center;gap:.65rem;margin-bottom:1.5rem;}
 .help-eyebrow span{font-family:var(--ff-m);font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted2);}
 .help-h{font-family:var(--ff-d);font-size:clamp(2.2rem,4.5vw,3.4rem);font-weight:800;line-height:1.08;letter-spacing:-.035em;color:var(--ink);margin-bottom:1rem;}
@@ -186,7 +187,7 @@ a:hover svg.arr,button:hover svg.arr{transform:translate(3px,0);}
 .help-h span::after{content:'';position:absolute;left:0;right:0;bottom:.06em;height:.24em;background:var(--lime);z-index:-1;border-radius:3px;transform:rotate(-1deg);}
 .help-tag{font-size:1.05rem;color:var(--muted2);font-weight:500;}
 .help-tag em{font-style:italic;color:var(--ink);}
-.help-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;}
+.help-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem;}
 .help-card{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:1.5rem 1.5rem;display:flex;flex-direction:column;gap:.5rem;transition:transform .25s cubic-bezier(.16,1,.3,1),box-shadow .25s,border-color .25s;}
 .help-card:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(0,0,0,.07);border-color:var(--border2);}
 .help-ico{width:38px;height:38px;border-radius:10px;background:var(--s1);display:flex;align-items:center;justify-content:center;color:var(--ink);margin-bottom:.35rem;transition:background .25s,color .25s;}
@@ -197,13 +198,19 @@ a:hover svg.arr,button:hover svg.arr{transform:translate(3px,0);}
 
 /* ── MY STORY ────────────────────────────────────── */
 #about{padding:6rem 3.5rem;border-bottom:1px solid var(--border);}
+.about-top{display:grid;grid-template-columns:1fr 280px;gap:3rem;align-items:center;max-width:1080px;margin:0 auto 3.5rem;}
+.about-polaroid{background:#fff;padding:.7rem;border-radius:3px;box-shadow:0 16px 40px rgba(0,0,0,.13);transform:rotate(3.5deg);width:280px;flex-shrink:0;position:relative;transition:transform .3s cubic-bezier(.16,1,.3,1);}
+.about-polaroid::before{content:'';position:absolute;top:-11px;left:50%;transform:translateX(-50%) rotate(3deg);width:84px;height:22px;background:rgba(205,240,63,.55);border:1px solid rgba(0,0,0,.05);border-radius:2px;}
+.about-polaroid:hover{transform:rotate(0deg) scale(1.02);}
+.about-polaroid img{width:100%;border-radius:2px;display:block;}
+.about-polaroid figcaption{font-family:var(--ff-m);font-size:.58rem;letter-spacing:.04em;color:var(--muted2);text-align:center;padding:.7rem .2rem .3rem;line-height:1.4;}
 .about-eyebrow{margin-bottom:1.25rem;}
 .about-eyebrow span{font-family:var(--ff-m);font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted2);}
-.about-h{font-family:var(--ff-d);font-size:clamp(2.2rem,4.5vw,3.6rem);font-weight:800;line-height:1.08;letter-spacing:-.035em;color:var(--ink);margin-bottom:1.75rem;max-width:16ch;}
+.about-h{font-family:var(--ff-d);font-size:clamp(2.2rem,4.2vw,3.3rem);font-weight:800;line-height:1.1;letter-spacing:-.035em;color:var(--ink);margin-bottom:1.75rem;max-width:22ch;}
 .about-h span{color:var(--ink);position:relative;display:inline-block;}
 .about-h span::after{content:'';position:absolute;left:0;right:0;bottom:.06em;height:.24em;background:var(--lime);z-index:-1;border-radius:3px;transform:rotate(-1deg);}
-.about-lead{font-size:1.15rem;line-height:1.75;color:var(--muted2);max-width:680px;margin-bottom:3rem;font-weight:500;}
-.about-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem;}
+.about-lead{font-size:1.1rem;line-height:1.7;color:var(--muted2);max-width:none;margin-bottom:0;font-weight:500;}
+.about-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem;max-width:1080px;margin:0 auto;}
 .about-card{background:var(--white);border:1px solid var(--border);border-radius:16px;padding:1.75rem 2rem;display:flex;flex-direction:column;gap:.6rem;transition:transform .25s,box-shadow .25s,border-color .25s;}
 .about-card:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,0,0,.06);border-color:var(--border2);}
 .ac-label{font-family:var(--ff-m);font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted2);}
@@ -344,6 +351,8 @@ footer{background:var(--ink);border-top:1px solid rgba(255,255,255,.09);padding:
   nav{padding:1rem 1.5rem;}
   .nav-links{display:none;}
   #about{padding:4rem 1.5rem;}
+  .about-top{grid-template-columns:1fr;gap:2.5rem;}
+  .about-polaroid{width:240px;transform:rotate(1.5deg);}
   .about-grid{grid-template-columns:1fr 1fr;gap:1rem;}
   #work,#articles,#help{padding:4rem 1.5rem;}
   .help-grid{grid-template-columns:1fr;}
@@ -456,26 +465,10 @@ footer{background:var(--ink);border-top:1px solid rgba(255,255,255,.09);padding:
 
     <div class="help-card">
       <div class="help-ico">
-        <svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-4.3-7-9.5A4 4 0 0 1 12 8a4 4 0 0 1 7 3.5C19 16.7 12 21 12 21Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
-      </div>
-      <h3 class="help-card-t">Fractional Design Lead</h3>
-      <p class="help-card-d">For teams that need a design leader now, not in six months. I run design, set the bar, and build the function until you're ready to hire.</p>
-    </div>
-
-    <div class="help-card">
-      <div class="help-ico">
-        <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M4 10h16M10 10v10" stroke="currentColor" stroke-width="1.5"/></svg>
-      </div>
-      <h3 class="help-card-t">Design Systems</h3>
-      <p class="help-card-d">Tokens, components and governance that scale. The invisible infrastructure that keeps a growing product consistent and fast to build.</p>
-    </div>
-
-    <div class="help-card">
-      <div class="help-ico">
         <svg viewBox="0 0 24 24" fill="none"><path d="M4 20h16M6 20V10m4 10V5m4 15v-7m4 7V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
       </div>
       <h3 class="help-card-t">Conversion & Growth</h3>
-      <p class="help-card-d">Onboarding, Add Cash, KYC, checkout — the business-critical funnels. Research and flow design that lift the numbers that matter.</p>
+      <p class="help-card-d">Onboarding, activation, checkout — the business-critical funnels. Research and flow design that lift the metrics that matter.</p>
     </div>
 
     <div class="help-card">
@@ -491,9 +484,17 @@ footer{background:var(--ink);border-top:1px solid rgba(255,255,255,.09);padding:
 
 <!-- ═══ MY STORY ═══ -->
 <section id="about">
-  <div class="about-eyebrow rv"><span>Hello, I'm Kapil Singh</span></div>
-  <h2 class="about-h rv">A design leader who loves to <span>solve problems.</span></h2>
-  <p class="about-lead rv">18+ years shaping products for 100M+ users across Real Money Gaming, SaaS, and eCommerce. I've built 0→1 products, scaled design systems, and led teams from zero. Today I design AI-led consumer experiences and prototype them in code — turning fast-moving AI into things people actually trust and use.</p>
+  <div class="about-top">
+    <div class="about-intro-col">
+      <div class="about-eyebrow rv"><span>Hello, I'm Kapil Singh</span></div>
+      <h2 class="about-h rv">A design leader who loves to <span>solve problems.</span></h2>
+      <p class="about-lead rv">18+ years shaping products for 100M+ users across Real Money Gaming, SaaS, and eCommerce. I've built 0→1 products, scaled design systems, and led teams from zero. Today I design AI-led consumer experiences and prototype them in code — turning fast-moving AI into things people actually trust and use.</p>
+    </div>
+    <figure class="about-polaroid rv">
+      <img src="losing-brainstorm.png" alt="Kapil Singh solving problems with the team at a working session">
+      <figcaption>Solving problems with the team</figcaption>
+    </figure>
+  </div>
   <div class="about-grid rv stagger">
     <div class="about-card">
       <span class="ac-label">Track</span>

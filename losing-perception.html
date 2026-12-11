@@ -8,7 +8,7 @@
 <link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <title>Losing Perception · Junglee Rummy Case Study | Kapil Singh</title>
-<meta name="description" content="A product design case study by Kapil Singh: how I redesigned the moment after consecutive cash-game losses on Junglee Rummy to rebuild player trust and reduce churn.">
+<meta name="description" content="A product design case study by Kapil Singh: how more empathetic design after repeated losses helped retain players on Junglee Rummy.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Geist+Mono:wght@300;400&display=swap" rel="stylesheet">
 <style>
@@ -90,6 +90,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;align-items:cen
 .cs-figure-wide{max-width:1100px;margin:2rem auto;padding:0 3.5rem;}
 .cs-figure-wide img{width:100%;border-radius:12px;border:1px solid var(--border);}
 .cs-figure-wide figcaption{font-family:var(--ff-m);font-size:.62rem;letter-spacing:.06em;color:var(--muted);margin-top:.85rem;text-align:center;}
+.cs-figure-bare img{border:none;border-radius:0;}
 
 /* narrow figure: smaller, centered */
 .cs-figure-narrow{max-width:760px;margin:2rem auto;padding:0 3.5rem;}
@@ -117,6 +118,30 @@ nav{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;align-items:cen
 .ph-ico svg{width:24px;height:24px;}
 .ph-t{font-family:var(--ff-d);font-size:1rem;font-weight:700;color:var(--ink);letter-spacing:-.01em;}
 .ph-d{font-family:var(--ff-m);font-size:.62rem;letter-spacing:.06em;color:var(--muted);max-width:420px;line-height:1.6;}
+
+/* ── Shipped banner (new design) · full-bleed ── */
+.ship{position:relative;left:50%;right:50%;margin:3.5rem -50vw;width:100vw;background:linear-gradient(135deg,#f3f0fb 0%,#ece6f5 46%,#fbf1ea 100%);overflow:hidden;}
+.ship::after{content:'';position:absolute;inset:0;background:radial-gradient(130% 80% at 50% -15%,rgba(255,255,255,.55),transparent 55%);pointer-events:none;}
+.ship-inner{position:relative;max-width:1180px;margin:0 auto;padding:4rem 3.5rem 4.25rem;z-index:1;}
+.ship-head{text-align:center;margin-bottom:3rem;}
+.ship-eyebrow{display:inline-flex;align-items:center;gap:.55rem;font-family:var(--ff-m);font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted2);margin-bottom:.9rem;}
+.ship-eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 4px rgba(205,240,63,.3);}
+.ship-title{font-family:var(--ff-d);font-size:clamp(1.4rem,2.4vw,1.9rem);font-weight:800;letter-spacing:-.025em;color:var(--ink);line-height:1.18;}
+.ship-sub{font-size:.98rem;color:var(--muted2);margin:.7rem auto 0;max-width:580px;line-height:1.55;}
+.ship-stage{position:relative;display:flex;flex-direction:row;justify-content:center;align-items:flex-start;gap:3rem;flex-wrap:wrap;}
+.ship-phone{position:relative;flex:1 1 440px;max-width:520px;display:flex;flex-direction:column;padding-bottom:88px;}
+.ship-state{align-self:flex-start;font-family:var(--ff-m);font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);background:rgba(255,255,255,.8);border:1px solid var(--border);padding:6px 12px;border-radius:20px;margin-bottom:1rem;}
+.device-land{position:relative;background:#0b0a0c;border-radius:34px;padding:9px;box-shadow:0 22px 46px rgba(40,25,50,.3),0 3px 8px rgba(0,0,0,.12);}
+.device-land::before{content:'';position:absolute;top:-2px;left:29%;width:52px;height:5px;background:#050506;border-radius:3px 3px 0 0;}
+.device-land::after{content:'';position:absolute;top:-2px;left:42%;width:34px;height:5px;background:#050506;border-radius:3px 3px 0 0;}
+.device-land .screen{position:relative;border-radius:26px;overflow:hidden;display:block;font-size:0;}
+.device-land .screen img{width:100%;display:block;}
+.device-land .island{position:absolute;left:3px;top:50%;transform:translateY(-50%);width:8px;height:52px;background:#000;border-radius:5px;z-index:3;}
+.device-land .home{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:4px;height:82px;background:rgba(255,255,255,.55);border-radius:4px;z-index:3;}
+.cm-dot{position:absolute;left:78%;top:100%;width:8px;height:8px;border-radius:50%;background:#a6a5a9;transform:translate(-50%,-50%);z-index:4;}
+.cm-line{position:absolute;left:78%;top:100%;width:1.5px;height:26px;background:#a6a5a9;transform:translateX(-50%);z-index:4;}
+.cm-txt{position:absolute;left:78%;top:calc(100% + 30px);width:220px;transform:translateX(-50%);text-align:center;font-size:.84rem;line-height:1.45;color:var(--muted2);}
+.cm-txt b{color:var(--ink);font-weight:700;}
 
 /* ── Research section (full-width band) ── */
 .research-section{background:#faf9f6;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin:3.5rem 0;padding:4.5rem 0;}
@@ -149,11 +174,29 @@ nav{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;align-items:cen
 .flow-step::before{counter-increment:flow;content:counter(flow);font-family:var(--ff-d);font-size:.72rem;font-weight:800;color:var(--ink);background:var(--lime);width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:.9rem;}
 .flow-t{font-family:var(--ff-d);font-size:.98rem;font-weight:700;color:var(--ink);letter-spacing:-.01em;margin-bottom:.4rem;}
 .flow-d{font-size:.86rem;line-height:1.55;color:var(--muted2);}
+.ship-flow{margin:3.25rem 0 0;}
+.ship-flow .flow-step{background:rgba(255,255,255,.85);box-shadow:0 4px 18px rgba(40,25,50,.06);}
 
 .principle-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.5rem 0;}
 .principle{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:1.5rem;}
 .principle-t{font-family:var(--ff-d);font-size:1rem;font-weight:700;color:var(--ink);margin-bottom:.5rem;letter-spacing:-.01em;}
 .principle-d{font-size:.88rem;line-height:1.6;color:var(--muted2);}
+
+/* Locked metrics */
+.locked-metrics{display:grid;border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-top:1.5rem;}
+.locked-back{grid-area:1/1;filter:blur(8px);opacity:.45;padding:1.75rem;pointer-events:none;user-select:none;}
+.locked-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:1.25rem;}
+.locked-stat{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:1.5rem;}
+.locked-stat-n{font-family:var(--ff-d);font-size:2.2rem;font-weight:800;color:var(--ink);line-height:1;letter-spacing:-.03em;}
+.locked-stat-l{font-size:.82rem;color:var(--muted2);margin-top:.5rem;}
+.locked-bar{height:12px;background:var(--s2);border-radius:6px;margin:.6rem 0;}
+.locked-bar.w1{width:88%;}.locked-bar.w2{width:72%;}.locked-bar.w3{width:94%;}
+.locked-veil{grid-area:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:1rem;padding:3rem 1.75rem;background:radial-gradient(130% 90% at 50% 40%,rgba(255,255,255,.72),rgba(255,255,255,.9));}
+.locked-icon{width:52px;height:52px;flex-shrink:0;border:1.5px solid var(--ink);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--ink);background:var(--lime);}
+.locked-icon svg{width:24px;height:24px;}
+.locked-h{font-family:var(--ff-d);font-size:1.4rem;font-weight:800;color:var(--ink);letter-spacing:-.025em;}
+.locked-p{font-size:.95rem;line-height:1.65;color:var(--muted2);max-width:440px;}
+.locked-veil .btn{margin-top:.4rem;}
 
 /* Next CTA */
 .cs-next{background:var(--white);border-top:1px solid var(--border);padding:4rem 3.5rem;text-align:center;}
@@ -185,6 +228,9 @@ footer{background:var(--ink);border-top:1px solid rgba(255,255,255,.07);padding:
   nav{padding:1rem 1.25rem;}
   .cs-hero,.cs-body,.cs-hero-img,.cs-meta,.cs-figure-wide,.cs-figure-narrow,.ph-wide,.ph-narrow,.research-inner{padding-left:1.25rem;padding-right:1.25rem;}
   .research-section{padding:3rem 0;margin:2.5rem 0;}
+  .ship-inner{padding:2.75rem 1.25rem 3rem;}
+  .ship-stage{gap:2.75rem;}
+  .cm-txt{left:50%;width:90%;max-width:340px;}
   .cs-meta-grid{grid-template-columns:1fr 1fr;}
   .principle-grid{grid-template-columns:1fr;}
   .flow-grid{grid-template-columns:1fr;}
@@ -212,7 +258,7 @@ footer{background:var(--ink);border-top:1px solid rgba(255,255,255,.07);padding:
       <span class="tag">Player Trust</span>
       <span class="tag">Retention</span>
     </div>
-    <h1 class="cs-h1">Rebuilding <span>player trust</span> after a losing streak on Junglee Rummy</h1>
+    <h1 class="cs-h1">How <span>empathetic design</span> helped retain players on a losing streak</h1>
     <p class="cs-intro">How a more empathetic player experience helped improve retention and sustain playtime in Junglee Rummy.</p>
   </div>
 
@@ -221,7 +267,7 @@ footer{background:var(--ink);border-top:1px solid rgba(255,255,255,.07);padding:
     <div class="cs-meta-grid">
       <div class="cs-meta-cell"><span class="cs-meta-k">My Role</span><span class="cs-meta-v">Design Lead · Junglee Rummy</span></div>
       <div class="cs-meta-cell"><span class="cs-meta-k">Team</span><span class="cs-meta-v">1 Product Lead · 1 Junior Designer</span></div>
-      <div class="cs-meta-cell"><span class="cs-meta-k">Objective</span><span class="cs-meta-v">Build player trust · Reduce churn</span></div>
+      <div class="cs-meta-cell"><span class="cs-meta-k">Objective</span><span class="cs-meta-v">Rebuild trust · Retain losing players</span></div>
       <div class="cs-meta-cell"><span class="cs-meta-k">Domain</span><span class="cs-meta-v">Real Money Gaming · 60M+ users</span></div>
     </div>
   </div>
@@ -232,8 +278,8 @@ footer{background:var(--ink);border-top:1px solid rgba(255,255,255,.07);padding:
       <div class="research-eyebrow rv"><span class="dot"></span>Research · Discovery</div>
       <h2 class="research-h rv">Where the project started</h2>
       <div class="research-lead rv">
-        <p>Junglee Rummy had <strong>60 million users</strong> and had been in the market for around 15 years. I set out to understand what would help existing players stay. Trust kept coming up across research, player calls, and support conversations. <strong>Roughly 35–40% of the players I heard from raised a trust concern.</strong></p>
-        <p>Digging into the research, I found that <strong>almost all trust concerns came from players who were losing.</strong> I looked more closely at their experience and found five patterns.</p>
+        <p>Junglee Rummy had <strong>60 million users</strong> and had been in the market for around 15 years. Going in, trust was the priority. It was what would keep existing players around, and it kept surfacing across research, player calls, and support conversations. <strong>Roughly 35–40% of the players I heard from raised a trust concern.</strong></p>
+        <p>One thing stood out: <strong>almost every trust concern came from players who were losing.</strong> So I went deeper into the losing experience, studying how these players played, what they felt, and where they dropped off. Five things came up again and again.</p>
       </div>
 
       <div class="notes-row rv">
@@ -288,14 +334,11 @@ footer{background:var(--ink);border-top:1px solid rgba(255,255,255,.07);padding:
     <p>Play activity fell after a loss. <strong>After four or five consecutive losses, the drop was much steeper,</strong> and players often ended their session for the day. Some stopped returning altogether. The results screen gave me an opportunity to intervene earlier, while players were still deciding what to do next.</p>
   </article>
 
-  <!-- OLD FLOW PLACEHOLDER -->
-  <div class="ph-narrow rv">
-    <div class="ph-box">
-      <div class="ph-ico"><svg viewBox="0 0 24 24" fill="none"><rect x="5" y="3" width="14" height="18" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M12 7v4l2.5 1.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div class="ph-t">Original results screen</div>
-      <div class="ph-d">Add the original results screen showing the next-game countdown that auto-rejoins the same table.</div>
-    </div>
-  </div>
+  <!-- OLD FLOW -->
+  <figure class="cs-figure-wide cs-figure-bare rv">
+    <img src="losing-old-results.png" alt="The original Junglee Rummy result screen after a loss, with the next-game countdown pill, a hard-to-find Leave Game button, and the result table taking all the attention.">
+    <figcaption>The original result screen: a low-contrast countdown pill auto-rejoins the same table, while the result itself pulls all the focus.</figcaption>
+  </figure>
 
   <!-- NEW FLOW -->
   <article class="cs-body">
@@ -308,32 +351,52 @@ footer{background:var(--ink);border-top:1px solid rgba(255,255,255,.07);padding:
     <p>The recommendation changed with subsequent play. After wins in practice games, it could suggest a low-stakes cash table. After wins at a lower-stakes table, it could offer a return to the original table. Players could choose whether to follow it.</p>
   </article>
 
-  <!-- SHIPPED SCREENS PLACEHOLDER -->
-  <div class="ph-wide rv">
-    <div class="ph-box">
-      <div class="ph-ico"><svg viewBox="0 0 24 24" fill="none"><rect x="2.5" y="5" width="7" height="14" rx="1.5" stroke="currentColor" stroke-width="1.6"/><rect x="11" y="5" width="7" height="14" rx="1.5" stroke="currentColor" stroke-width="1.6"/><path d="M20.5 8v8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
-      <div class="ph-t">Shipped screenshots: the bottom-right section</div>
-      <div class="ph-d">Add the shipped screens showing the new bottom-right section across the three states below.</div>
+  <!-- SHIPPED: NEW DESIGN BANNER -->
+  <div class="ship rv">
+    <div class="ship-inner">
+      <div class="ship-head">
+        <div class="ship-eyebrow"><span class="dot"></span>The new design · Shipped</div>
+        <h3 class="ship-title">One screen, two ways out of the moment</h3>
+        <p class="ship-sub">The auto-countdown is gone. Players now choose their next game, and the screen quietly recommends a table that fits how the session is going.</p>
+      </div>
+      <div class="ship-stage">
+        <div class="ship-phone">
+          <span class="ship-state">After a loss</span>
+          <div class="device-land">
+            <span class="island"></span>
+            <div class="screen"><img src="losing-new-lost.png" alt="New result screen after a loss, recommending an easier lower-stakes 10-rupee table"></div>
+            <span class="home"></span>
+            <span class="cm-line"></span><span class="cm-dot"></span>
+            <span class="cm-txt">Recommends an easier <b>₹10 table</b> to ease the player back in.</span>
+          </div>
+        </div>
+        <div class="ship-phone">
+          <span class="ship-state">After a win</span>
+          <div class="device-land">
+            <span class="island"></span>
+            <div class="screen"><img src="losing-new-won.png" alt="New result screen after a win, recommending stepping up to a bigger 50-rupee table"></div>
+            <span class="home"></span>
+            <span class="cm-line"></span><span class="cm-dot"></span>
+            <span class="cm-txt">Nudges a step up to a <b>₹50 table</b> while confidence is high.</span>
+          </div>
+        </div>
+      </div>
+      <div class="flow-grid ship-flow">
+        <div class="flow-step">
+          <div class="flow-t">Entering the flow</div>
+          <div class="flow-d">The next-game countdown stops after consecutive losses, giving the player time to decide.</div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-t">The key design change</div>
+          <div class="flow-d">The results screen recommends a lower-stakes table or a practice game, depending on the current table.</div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-t">What happened next</div>
+          <div class="flow-d">After wins in practice games or at a lower-stakes table, the section recommends an optional next step.</div>
+        </div>
+      </div>
     </div>
   </div>
-
-  <!-- FLOW STATES -->
-  <article class="cs-body">
-    <div class="flow-grid">
-      <div class="flow-step">
-        <div class="flow-t">Entering the flow</div>
-        <div class="flow-d">The next-game countdown stops after consecutive losses, giving the player time to decide.</div>
-      </div>
-      <div class="flow-step">
-        <div class="flow-t">The key design change</div>
-        <div class="flow-d">The results screen recommends a lower-stakes table or a practice game, depending on the current table.</div>
-      </div>
-      <div class="flow-step">
-        <div class="flow-t">What happened next</div>
-        <div class="flow-d">After wins in practice games or at a lower-stakes table, the section recommends an optional next step.</div>
-      </div>
-    </div>
-  </article>
 
   <!-- CHOICE -->
   <article class="cs-body">
@@ -346,25 +409,25 @@ footer{background:var(--ink);border-top:1px solid rgba(255,255,255,.07);padding:
     <p>Moving someone to a lower-stakes table could reduce revenue from that session. Practice could generate none. From earlier behaviour, I knew players were hard to win back once they churned, and I'd seen longer-tenured players increase their stakes over time. <strong>I made the case for accepting a possible short-term revenue dip</strong> on the hypothesis that a better experience during a bad session could support retention and <strong>customer lifetime value (LTV)</strong>.</p>
   </article>
 
-  <!-- SUCCESS METRICS -->
+  <!-- SUCCESS METRICS (locked) -->
   <article class="cs-body">
     <h2>Success metrics</h2>
-    <p>To evaluate the change, I'd compare sessions that reached the same number of consecutive losses before and after launch. The first question is how often eligible sessions reached <strong>four or more consecutive cash-game losses</strong>, alongside <strong>how much players lost</strong> in those sessions. I'd also track the choice after the recommendation, whether players ended the session, and whether they returned in the following days, and what happened when players followed a recommendation to return to their original table.</p>
-
-    <div class="principle-grid">
-      <div class="principle">
-        <div class="principle-t">Primary measure</div>
-        <div class="principle-d">Share of eligible sessions reaching four or more consecutive cash-game losses.</div>
+    <div class="locked-metrics">
+      <div class="locked-back" aria-hidden="true">
+        <div class="locked-stats">
+          <div class="locked-stat"><div class="locked-bar w1"></div><div class="locked-stat-l">Sessions reaching 4+ consecutive losses</div></div>
+          <div class="locked-stat"><div class="locked-bar w2"></div><div class="locked-stat-l">Session losses after the change</div></div>
+          <div class="locked-stat"><div class="locked-bar w3"></div><div class="locked-stat-l">Return-to-play after a bad session</div></div>
+        </div>
+        <div class="locked-bar w1"></div>
+        <div class="locked-bar w3"></div>
+        <div class="locked-bar w2"></div>
       </div>
-      <div class="principle">
-        <div class="principle-t">Supporting measures</div>
-        <div class="principle-d">Session losses, choice after the recommendation, session drop-off, and return to play.</div>
+      <div class="locked-veil">
+        <div class="locked-icon"><svg viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="9" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M8 11V8a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+        <h3 class="locked-h">This bit's best over a chat</h3>
+        <p class="locked-p">The numbers live here, but they're way more fun with the story behind them. Say hi below and I'll happily walk you through what moved and why.</p>
       </div>
-    </div>
-
-    <div class="callout">
-      <span class="callout-label">Measurement period</span>
-      <p>Baseline, post-launch figures and evaluation dates are <strong>pending</strong>.</p>
     </div>
   </article>
 

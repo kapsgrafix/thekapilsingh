@@ -349,3 +349,10 @@ figcaption{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:va
 :root{--pos:#5CC48E}
 .metric b[data-prefix]{color:var(--pos)}
 .metric:has(b[data-prefix]){border-color:rgba(92,196,142,.28)}
+
+/* Ludo: 3 screens, swipeable carousel on phones (~1.8 in view) */
+@media(max-width:640px){
+  .phones--3{justify-content:flex-start;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 24px;-webkit-overflow-scrolling:touch;margin:0 -24px;padding:6px 24px 18px;scrollbar-width:none}
+  .phones--3::-webkit-scrollbar{display:none}
+  .phones--3 .iph{flex:0 0 54%;width:54%;scroll-snap-align:start}
+}

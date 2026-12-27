@@ -131,16 +131,11 @@ nav{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;align-items:cen
 .ship-stage{position:relative;display:flex;flex-direction:row;justify-content:center;align-items:flex-start;gap:3rem;flex-wrap:wrap;}
 .ship-phone{position:relative;flex:1 1 440px;max-width:520px;display:flex;flex-direction:column;padding-bottom:88px;}
 .ship-state{align-self:flex-start;font-family:var(--ff-m);font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);background:rgba(255,255,255,.8);border:1px solid var(--border);padding:6px 12px;border-radius:20px;margin-bottom:1rem;}
-.device-land{position:relative;background:#0b0a0c;border-radius:34px;padding:9px;box-shadow:0 22px 46px rgba(40,25,50,.3),0 3px 8px rgba(0,0,0,.12);}
-.device-land::before{content:'';position:absolute;top:-2px;left:29%;width:52px;height:5px;background:#050506;border-radius:3px 3px 0 0;}
-.device-land::after{content:'';position:absolute;top:-2px;left:42%;width:34px;height:5px;background:#050506;border-radius:3px 3px 0 0;}
-.device-land .screen{position:relative;border-radius:26px;overflow:hidden;display:block;font-size:0;}
-.device-land .screen img{width:100%;display:block;}
-.device-land .island{position:absolute;left:3px;top:50%;transform:translateY(-50%);width:8px;height:52px;background:#000;border-radius:5px;z-index:3;}
-.device-land .home{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:4px;height:82px;background:rgba(255,255,255,.55);border-radius:4px;z-index:3;}
-.cm-dot{position:absolute;left:78%;top:100%;width:8px;height:8px;border-radius:50%;background:#a6a5a9;transform:translate(-50%,-50%);z-index:4;}
-.cm-line{position:absolute;left:78%;top:100%;width:1.5px;height:26px;background:#a6a5a9;transform:translateX(-50%);z-index:4;}
-.cm-txt{position:absolute;left:78%;top:calc(100% + 30px);width:220px;transform:translateX(-50%);text-align:center;font-size:.84rem;line-height:1.45;color:var(--muted2);}
+.device-land{position:relative;display:block;}
+.device-land img{width:100%;height:auto;filter:drop-shadow(0 16px 26px rgba(40,25,50,.28));}
+.cm-dot{position:absolute;left:82.7%;top:100%;width:8px;height:8px;border-radius:50%;background:#a6a5a9;transform:translate(-50%,-50%);z-index:4;}
+.cm-line{position:absolute;left:82.7%;top:100%;width:1.5px;height:26px;background:#a6a5a9;transform:translateX(-50%);z-index:4;}
+.cm-txt{position:absolute;left:82.7%;top:calc(100% + 30px);width:220px;transform:translateX(-50%);text-align:center;font-size:.84rem;line-height:1.45;color:var(--muted2);}
 .cm-txt b{color:var(--ink);font-weight:700;}
 
 /* ── Research section (full-width band) ── */
@@ -363,9 +358,7 @@ footer{background:var(--ink);border-top:1px solid rgba(255,255,255,.07);padding:
         <div class="ship-phone">
           <span class="ship-state">After a loss</span>
           <div class="device-land">
-            <span class="island"></span>
-            <div class="screen"><img src="losing-new-lost.png" alt="New result screen after a loss, recommending an easier lower-stakes 10-rupee table"></div>
-            <span class="home"></span>
+            <img src="losing-new-lost.png" width="1600" height="754" alt="New result screen after a loss, recommending an easier lower-stakes 10-rupee table">
             <span class="cm-line"></span><span class="cm-dot"></span>
             <span class="cm-txt">Recommends an easier <b>₹10 table</b> to ease the player back in.</span>
           </div>
@@ -373,9 +366,7 @@ footer{background:var(--ink);border-top:1px solid rgba(255,255,255,.07);padding:
         <div class="ship-phone">
           <span class="ship-state">After a win</span>
           <div class="device-land">
-            <span class="island"></span>
-            <div class="screen"><img src="losing-new-won.png" alt="New result screen after a win, recommending stepping up to a bigger 50-rupee table"></div>
-            <span class="home"></span>
+            <img src="losing-new-won.png" width="1600" height="754" alt="New result screen after a win, recommending stepping up to a bigger 50-rupee table">
             <span class="cm-line"></span><span class="cm-dot"></span>
             <span class="cm-txt">Nudges a step up to a <b>₹50 table</b> while confidence is high.</span>
           </div>

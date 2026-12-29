@@ -201,7 +201,7 @@ a:hover svg.arr,button:hover svg.arr{transform:translate(3px,0);}
 .logo-strip{position:relative;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);}
 .logo-track{display:flex;align-items:center;width:max-content;animation:logoscroll 42s linear infinite;will-change:transform;}
 .logo-strip:hover .logo-track{animation-play-state:paused;}
-.logo-track img{width:auto;flex-shrink:0;object-fit:contain;opacity:.92;margin-right:4rem;transition:opacity .3s,transform .3s;}
+.logo-track img{width:auto;flex-shrink:0;object-fit:contain;opacity:.92;margin-right:calc(4rem * var(--ls,1));transition:opacity .3s,transform .3s;}
 .logo-track img:hover{opacity:1;transform:translateY(-2px);}
 @keyframes logoscroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
 @media(prefers-reduced-motion:reduce){.logo-track{animation:none;}}
@@ -263,6 +263,26 @@ a:hover svg.arr,button:hover svg.arr{transform:translate(3px,0);}
 .cs-card:hover .cs-link{gap:.75rem;}
 .cs-link-locked{color:var(--muted2)!important;cursor:none;transition:color .2s,gap .2s;}
 .cs-link-locked:hover{color:var(--ink)!important;gap:.75rem;}
+
+/* ── DESIGN SYSTEMS ──────────────────────────────── */
+#systems{padding:6rem 3.5rem;border-bottom:1px solid var(--border);}
+.ds-head{text-align:center;max-width:840px;margin:0 auto 3.5rem;}
+.ds-eyebrow{font-family:var(--ff-m);font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted2);margin-bottom:1.5rem;}
+.ds-h{font-family:var(--ff-d);font-size:clamp(2.2rem,4.6vw,3.5rem);font-weight:800;line-height:1.08;letter-spacing:-.035em;color:var(--ink);margin-bottom:1.5rem;}
+.ds-h span{position:relative;display:inline-block;}
+.ds-h span::after{content:'';position:absolute;left:-2px;right:-2px;bottom:.06em;height:.26em;background:var(--lime);z-index:-1;border-radius:3px;transform:rotate(-1deg);}
+.ds-platforms{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem .95rem;font-family:var(--ff-d);font-size:1.05rem;font-weight:600;color:var(--muted2);}
+.ds-platforms i{color:var(--muted);font-style:normal;}
+.ds-grid{max-width:900px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:2rem 1.5rem;}
+.ds-card{display:block;cursor:none;}
+.ds-banner{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:1.9/1;transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s;}
+.ds-banner img{width:100%;height:100%;object-fit:cover;display:block;}
+.ds-card:hover .ds-banner{transform:translateY(-6px);box-shadow:0 22px 48px rgba(0,0,0,.13);}
+.ds-foot{display:flex;align-items:center;gap:.65rem;margin-top:1.15rem;padding:0 .15rem;}
+.ds-name{font-family:var(--ff-d);font-size:1.3rem;font-weight:800;letter-spacing:-.025em;color:var(--ink);}
+.ds-desc{font-size:.95rem;color:var(--muted2);font-weight:500;}
+.ds-arr{margin-left:auto;width:16px;height:16px;color:var(--muted);transition:color .2s,transform .2s;flex-shrink:0;}
+.ds-card:hover .ds-arr{color:var(--ink);transform:translate(3px,-3px);}
 
 /* ── RESUME ──────────────────────────────────────── */
 #resume{padding:5rem 3.5rem;border-bottom:1px solid var(--border);background:var(--s1);}
@@ -365,8 +385,9 @@ footer{background:var(--ink);border-top:1px solid rgba(255,255,255,.09);padding:
   .about-top{grid-template-columns:1fr;gap:2.5rem;}
   .about-polaroid{width:240px;transform:rotate(1.5deg);}
   .about-grid{grid-template-columns:1fr 1fr;gap:1rem;}
-  #work,#articles,#help{padding:4rem 1.5rem;}
+  #work,#articles,#help,#systems{padding:4rem 1.5rem;}
   .help-grid{grid-template-columns:1fr;}
+  .ds-grid{grid-template-columns:1fr;gap:2rem;}
   #resume{padding:3.5rem 1.5rem;}
   .cs-grid{margin-left:-1.5rem;margin-right:-1.5rem;padding-left:1.5rem;padding-right:1.5rem;scroll-padding-left:1.5rem;}
   .resume-inner{flex-direction:column;align-items:flex-start;gap:2rem;}
@@ -384,6 +405,7 @@ footer{background:var(--ink);border-top:1px solid rgba(255,255,255,.09);padding:
   footer{padding:1.5rem 1.5rem;}
 }
 @media(max-width:560px){
+  .logo-track{--ls:.56;}
   .cs-card{flex:0 0 86vw;}
   .hero-bottom{flex-wrap:wrap;}
   .hero-stat{flex:1 1 50%;border-bottom:1px solid var(--border);}
@@ -398,6 +420,11 @@ footer{background:var(--ink);border-top:1px solid rgba(255,255,255,.09);padding:
 }
 @media(max-width:480px){
   .about-grid{grid-template-columns:1fr;}
+}
+@media(max-width:768px){
+  .ds-grid{display:flex;grid-template-columns:none;max-width:none;gap:1.1rem;margin:0 -1.5rem;padding:4px 1.5rem 0;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:1.5rem;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+  .ds-grid::-webkit-scrollbar{display:none;}
+  .ds-card{flex:0 0 80vw;scroll-snap-align:start;}
 }
 </style>
 </head>
@@ -498,30 +525,30 @@ footer{background:var(--ink);border-top:1px solid rgba(255,255,255,.09);padding:
   <div class="logo-strip-wrap rv">
     <div class="logo-strip">
       <div class="logo-track">
-        <img src="logos/Junglee-Rummy.png" alt="Junglee Rummy logo" style="height:42px">
-        <img src="logos/PokerStars.png" alt="PokerStars logo" style="height:28px">
-        <img src="logos/CleverTap.png" alt="CleverTap logo" style="height:44px">
-        <img src="logos/Bank-of-America.png" alt="Bank of America logo" style="height:24px;position:relative;top:-4px">
-        <img src="logos/Tongits-Hub.png" alt="Tongits Hub logo" style="height:40px">
-        <img src="logos/Richpanel.png" alt="Richpanel logo" style="height:26px">
-        <img src="logos/Junglee-Ludo.png" alt="Junglee Ludo logo" style="height:40px">
-        <img src="logos/RummyCircle.png" alt="RummyCircle logo" style="height:30px">
-        <img src="logos/Howzat.png" alt="Howzat logo" style="height:48px">
-        <img src="logos/Gitanjali.png" alt="Gitanjali logo" style="height:22px">
-        <img src="logos/Junglee-Poker.png" alt="Junglee Poker logo" style="height:46px">
-        <img src="logos/Bed-Bath-and-Beyond.png" alt="Bed Bath &amp; Beyond logo" style="height:34px">
-        <img src="logos/Junglee-Rummy.png" style="height:42px" aria-hidden="true">
-        <img src="logos/PokerStars.png" style="height:28px" aria-hidden="true">
-        <img src="logos/CleverTap.png" style="height:44px" aria-hidden="true">
-        <img src="logos/Bank-of-America.png" style="height:24px;position:relative;top:-4px" aria-hidden="true">
-        <img src="logos/Tongits-Hub.png" style="height:40px" aria-hidden="true">
-        <img src="logos/Richpanel.png" style="height:26px" aria-hidden="true">
-        <img src="logos/Junglee-Ludo.png" style="height:40px" aria-hidden="true">
-        <img src="logos/RummyCircle.png" style="height:30px" aria-hidden="true">
-        <img src="logos/Howzat.png" style="height:48px" aria-hidden="true">
-        <img src="logos/Gitanjali.png" style="height:22px" aria-hidden="true">
-        <img src="logos/Junglee-Poker.png" style="height:46px" aria-hidden="true">
-        <img src="logos/Bed-Bath-and-Beyond.png" style="height:34px" aria-hidden="true">
+        <img src="logos/Junglee-Rummy.png" alt="Junglee Rummy logo" style="height:calc(42px * var(--ls,1))">
+        <img src="logos/PokerStars.png" alt="PokerStars logo" style="height:calc(28px * var(--ls,1))">
+        <img src="logos/CleverTap.png" alt="CleverTap logo" style="height:calc(44px * var(--ls,1))">
+        <img src="logos/Bank-of-America.png" alt="Bank of America logo" style="height:calc(24px * var(--ls,1));position:relative;top:calc(-4px * var(--ls,1))">
+        <img src="logos/Tongits-Hub.png" alt="Tongits Hub logo" style="height:calc(40px * var(--ls,1))">
+        <img src="logos/Richpanel.png" alt="Richpanel logo" style="height:calc(26px * var(--ls,1))">
+        <img src="logos/Junglee-Ludo.png" alt="Junglee Ludo logo" style="height:calc(40px * var(--ls,1))">
+        <img src="logos/RummyCircle.png" alt="RummyCircle logo" style="height:calc(30px * var(--ls,1))">
+        <img src="logos/Howzat.png" alt="Howzat logo" style="height:calc(48px * var(--ls,1))">
+        <img src="logos/Gitanjali.png" alt="Gitanjali logo" style="height:calc(22px * var(--ls,1))">
+        <img src="logos/Junglee-Poker.png" alt="Junglee Poker logo" style="height:calc(46px * var(--ls,1))">
+        <img src="logos/Bed-Bath-and-Beyond.png" alt="Bed Bath &amp; Beyond logo" style="height:calc(34px * var(--ls,1))">
+        <img src="logos/Junglee-Rummy.png" style="height:calc(42px * var(--ls,1))" aria-hidden="true">
+        <img src="logos/PokerStars.png" style="height:calc(28px * var(--ls,1))" aria-hidden="true">
+        <img src="logos/CleverTap.png" style="height:calc(44px * var(--ls,1))" aria-hidden="true">
+        <img src="logos/Bank-of-America.png" style="height:calc(24px * var(--ls,1));position:relative;top:calc(-4px * var(--ls,1))" aria-hidden="true">
+        <img src="logos/Tongits-Hub.png" style="height:calc(40px * var(--ls,1))" aria-hidden="true">
+        <img src="logos/Richpanel.png" style="height:calc(26px * var(--ls,1))" aria-hidden="true">
+        <img src="logos/Junglee-Ludo.png" style="height:calc(40px * var(--ls,1))" aria-hidden="true">
+        <img src="logos/RummyCircle.png" style="height:calc(30px * var(--ls,1))" aria-hidden="true">
+        <img src="logos/Howzat.png" style="height:calc(48px * var(--ls,1))" aria-hidden="true">
+        <img src="logos/Gitanjali.png" style="height:calc(22px * var(--ls,1))" aria-hidden="true">
+        <img src="logos/Junglee-Poker.png" style="height:calc(46px * var(--ls,1))" aria-hidden="true">
+        <img src="logos/Bed-Bath-and-Beyond.png" style="height:calc(34px * var(--ls,1))" aria-hidden="true">
       </div>
     </div>
   </div>
@@ -623,6 +650,38 @@ footer{background:var(--ink);border-top:1px solid rgba(255,255,255,.09);padding:
         <a href="#contact" class="cs-link cs-link-locked" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'});return false;">Let's Discuss 1:1 →</a>
       </div>
     </div>
+
+  </div>
+</section>
+
+<!-- ═══ DESIGN SYSTEMS ═══ -->
+<section id="systems">
+  <div class="ds-head rv">
+    <div class="ds-eyebrow">Design Systems</div>
+    <h2 class="ds-h">I design the system, then I <span>ship it.</span></h2>
+    <div class="ds-platforms">iOS <i>·</i> Android <i>·</i> Mac <i>·</i> Windows <i>·</i> Chrome <i>·</i> Web</div>
+  </div>
+  <div class="ds-grid rv stagger">
+
+    <a href="https://www.figma.com/design/kjQY28DP912G5bHgRfZUSE/Richpanel-StyleGuide?node-id=3-2" target="_blank" rel="noopener" class="ds-card">
+      <div class="ds-banner"><img src="https://thekapilsingh.com/Images/Banner-Richpanel.png" alt="Richpanel design system cover"></div>
+      <div class="ds-foot"><span class="ds-name">Richpanel</span><span class="ds-desc">Mobile and desktop app</span><svg class="ds-arr" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H4M10 2v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+    </a>
+
+    <a href="https://www.figma.com/design/oA9o6D1lYaZ9Jj7mzKJUHN/Junglee-Ludo---Styleguide?node-id=5-846" target="_blank" rel="noopener" class="ds-card">
+      <div class="ds-banner"><img src="https://thekapilsingh.com/Images/Banner-Ludo.png" alt="Junglee Ludo design system cover"></div>
+      <div class="ds-foot"><span class="ds-name">Junglee Ludo</span><span class="ds-desc">Gaming app</span><svg class="ds-arr" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H4M10 2v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+    </a>
+
+    <a href="https://www.figma.com/design/V0j3qQ3mFKVDjjiiBnzbsX/Scale?node-id=0-1" target="_blank" rel="noopener" class="ds-card">
+      <div class="ds-banner"><img src="https://thekapilsingh.com/Images/Banner-Scale.png" alt="Scale design system cover"></div>
+      <div class="ds-foot"><span class="ds-name">Scale</span><span class="ds-desc">Consumer tech</span><svg class="ds-arr" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H4M10 2v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+    </a>
+
+    <a href="https://www.figma.com/design/0Vw7y923nZJAoJpXNiJBSe/Minimal?node-id=4-97" target="_blank" rel="noopener" class="ds-card">
+      <div class="ds-banner"><img src="https://thekapilsingh.com/Images/Banner-Minimal.png" alt="Minimalist design system cover"></div>
+      <div class="ds-foot"><span class="ds-name">Minimalist</span><span class="ds-desc">Fintech, health, productivity</span><svg class="ds-arr" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H4M10 2v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+    </a>
 
   </div>
 </section>

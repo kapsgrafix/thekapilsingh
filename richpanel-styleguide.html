@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Richpanel — Design System | Kapil Singh</title>
+<meta name="description" content="A governed design system for Richpanel's support platform — foundations and components — rebuilt by Kapil Singh.">
+<meta name="robots" content="noindex, follow">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Geist+Mono:wght@300;400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ═══ SITE THEME (page chrome) ═══ */
+:root{
+  --bg:#ffffff;--white:#ffffff;--s1:#f6f6f4;--s2:#efeeea;
+  --border:rgba(0,0,0,0.09);--border2:rgba(0,0,0,0.15);
+  --ink:#0e0e0c;--muted:#a6a39c;--muted2:#6b6862;
+  --lime:#cdf03f;--lime2:#b8e01f;
+  --ff-d:'Manrope',sans-serif;--ff-b:'Manrope',sans-serif;--ff-m:'Geist Mono',monospace;
+
+  /* ── RICHPANEL TOKENS (pixel-perfect to Figma) ── */
+  --rp-font:'Google Sans Flex','Google Sans','Inter','Manrope',system-ui,sans-serif;
+  --rp-blue:#004e96;--rp-action:#0a60d0;--rp-action-hover:#004e96;
+  --rp-honey:#ffedbf;--rp-green:#00856a;
+  --rp-canvas:#f7faff;--rp-surface:#ffffff;--rp-work:#ffffff;--rp-muted:#edf4fd;
+  --rp-brand-soft:#d6e8ff;--rp-highlight:#fffbf1;--rp-highlight-strong:#ffedbf;
+  --rp-text:#0f1b2d;--rp-text2:#546783;--rp-text-dis:#8fa3bf;--rp-link:#0a60d0;--rp-on-brand:#ffffff;
+  --rp-su-t:#00684f;--rp-su-bg:#cbf7e6;--rp-wa-t:#7a4f00;--rp-wa-bg:#ffedbf;
+  --rp-rf-t:#8a3f00;--rp-rf-bg:#ffe6cf;--rp-da-t:#b42318;--rp-da-bg:#fee4e2;
+  --rp-border:#dce6f3;--rp-border-strong:#bccce1;
+  --rp-ac-orange:#e56b1f;--rp-ac-blue:#3b94ff;--rp-ac-green:#00856a;
+  --rp-rmd:8px;--rp-rlg:14px;--rp-rfull:999px;
+  --rp-raised:0 1px 2px -1px rgba(16,32,58,.10),0 6px 18px -4px rgba(16,32,58,.10);
+  --rp-float:0 4px 12px -4px rgba(16,32,58,.12),0 16px 40px -8px rgba(16,32,58,.12);
+  --rp-focus:0 0 0 2px var(--rp-surface),0 0 0 4px var(--rp-action);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;font-size:16px;}
+body{font-family:var(--ff-b);background:var(--bg);color:var(--ink);overflow-x:hidden;-webkit-font-smoothing:antialiased;cursor:none;
+  background-image:linear-gradient(rgba(0,0,0,0.028) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,0.028) 1px,transparent 1px);
+  background-size:64px 64px;}
+a{text-decoration:none;color:inherit;}
+.ic{width:20px;height:20px;fill:currentColor;flex-shrink:0;display:inline-block;vertical-align:middle;}
+
+/* cursor */
+#cd{width:7px;height:7px;background:var(--lime2);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform .08s;}
+#cr{width:30px;height:30px;border:1.5px solid rgba(184,224,31,.5);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .3s,height .3s,border-color .3s;}
+body:has(a:hover) #cr,body:has(button:hover) #cr,body:has(.rp-btn:hover) #cr,body:has(.rp-choice:hover) #cr,body:has(.rp-tab:hover) #cr,body:has(.rp-seg b:hover) #cr,body:has(.rp-ib:hover) #cr,body:has(.rp-menu .it:hover) #cr,body:has(.rp-comp-tabs .ct:hover) #cr,body:has(.rp-sechead:hover) #cr,body:has(.rp-scen-head .cv:hover) #cr,body:has(.rp-toast .act:hover) #cr,body:has(.rp-input:hover) #cr,body:has(.rp-listrow:hover) #cr{width:46px;height:46px;border-color:var(--lime2);}
+@media(hover:none){#cd,#cr{display:none;}body{cursor:auto;}}
+
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:600;display:flex;align-items:center;justify-content:space-between;padding:1.1rem 2.5rem;background:rgba(255,255,255,.9);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);}
+.nav-logo{font-family:var(--ff-d);font-size:1.15rem;font-weight:800;color:var(--ink);letter-spacing:-.03em;display:flex;align-items:center;gap:.5rem;}
+.nav-mid{font-family:var(--ff-m);font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted2);display:flex;align-items:center;gap:.6rem;}
+.nav-mid::before{content:'';width:18px;height:3px;background:var(--lime);border-radius:2px;}
+.nav-cta{font-family:var(--ff-d);font-size:.88rem;font-weight:700;letter-spacing:-.01em;padding:.6rem 1.3rem;background:var(--ink);color:#fff;border:none;cursor:none;transition:background .2s,transform .2s;border-radius:12px;display:inline-flex;align-items:center;gap:.5rem;}
+.nav-cta:hover{background:#000;transform:translateY(-1px);}
+.nav-cta .ic{width:15px;height:15px;}
+@media(max-width:860px){.nav-mid{display:none;}}
+
+/* layout */
+.wrap{display:grid;grid-template-columns:248px 1fr;max-width:1400px;margin:0 auto;padding-top:68px;}
+aside{position:sticky;top:68px;align-self:start;height:calc(100vh - 68px);overflow-y:auto;padding:2.4rem 1.2rem 3rem 2.5rem;scrollbar-width:thin;}
+aside::-webkit-scrollbar{width:5px;}aside::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px;}
+.side-group{margin-bottom:1.6rem;}
+.side-label{font-family:var(--ff-m);font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:0 0 .7rem .2rem;}
+.side-link{display:block;font-family:var(--ff-d);font-size:.86rem;font-weight:600;color:var(--muted2);padding:.32rem .6rem;border-radius:8px;position:relative;transition:color .18s,background .18s;letter-spacing:-.01em;}
+.side-link:hover{color:var(--ink);background:var(--s1);}
+.side-link.active{color:var(--ink);background:var(--s1);}
+.side-link.active::before{content:'';position:absolute;left:-.1rem;top:50%;transform:translateY(-50%);width:3px;height:14px;background:var(--lime);border-radius:2px;}
+
+main{padding:2.4rem 3rem 7rem;min-width:0;}
+
+/* intro */
+.intro{margin-bottom:3.5rem;}
+.eyebrow{display:flex;align-items:center;gap:.65rem;margin-bottom:1.1rem;font-family:var(--ff-m);font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted2);}
+.eyebrow::before{content:'';width:22px;height:3px;background:var(--lime);border-radius:2px;}
+.intro h1{font-family:var(--ff-d);font-size:clamp(2.2rem,4.4vw,3.2rem);font-weight:800;line-height:1.05;letter-spacing:-.04em;margin-bottom:1.1rem;}
+.intro h1 mark{background:linear-gradient(transparent 62%,var(--lime) 62%);color:inherit;padding:0 .05em;}
+.intro p{font-size:1.05rem;line-height:1.6;color:var(--muted2);max-width:620px;font-weight:500;}
+.intro-meta{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.6rem;}
+.chip{font-family:var(--ff-m);font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);background:var(--s2);padding:5px 11px;border-radius:7px;}
+
+/* section scaffolding */
+.sec{padding-top:2.2rem;margin-bottom:2.6rem;scroll-margin-top:90px;}
+.sec-head{margin-bottom:1.5rem;}
+.sec-kick{font-family:var(--ff-m);font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:.55rem;}
+.sec-head h2{font-family:var(--ff-d);font-size:1.75rem;font-weight:800;letter-spacing:-.03em;color:var(--ink);line-height:1.1;}
+.sec-head p{font-size:.95rem;color:var(--muted2);margin-top:.45rem;font-weight:500;max-width:560px;}
+.group-divider{display:flex;align-items:center;gap:1rem;margin:3.5rem 0 .4rem;}
+.group-divider span{font-family:var(--ff-d);font-size:1.15rem;font-weight:800;letter-spacing:-.02em;}
+.group-divider .ln{flex:1;height:1px;background:var(--border);}
+.group-divider .gi{font-family:var(--ff-m);font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);background:var(--lime);color:var(--ink);padding:4px 9px;border-radius:6px;}
+
+/* RP CARD (specimen container) */
+.rp{font-family:var(--rp-font);color:var(--rp-text);}
+.rp i{font-style:normal;}
+.rp-card{background:var(--rp-surface);border:1px solid var(--rp-border);border-radius:var(--rp-rlg);box-shadow:var(--rp-raised);padding:26px 28px;margin-bottom:1.5rem;}
+.rp-card-h{margin-bottom:1.25rem;}
+.rp-card-h h3{font-family:var(--rp-font);font-size:16px;font-weight:600;color:var(--rp-text);letter-spacing:0;}
+.rp-card-h p{font-family:var(--rp-font);font-size:13px;font-weight:400;color:var(--rp-text2);margin-top:3px;line-height:1.45;}
+.rp-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px;}
+.rp-row.col{flex-direction:column;align-items:flex-start;}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;}
+@media(max-width:900px){.grid2{grid-template-columns:1fr;}}
+.specimen-tag{font-family:var(--ff-m);font-size:.55rem;letter-spacing:.1em;text-transform:uppercase;color:var(--rp-text-dis);margin-bottom:6px;display:block;}
+
+/* ── COLOR ── */
+.sw-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px;}
+@media(max-width:1100px){.sw-row{grid-template-columns:repeat(2,1fr);}}
+.sw-big{border-radius:var(--rp-rlg);padding:18px;min-height:150px;display:flex;flex-direction:column;justify-content:flex-end;border:1px solid rgba(0,0,0,.04);}
+.sw-big .nm{font-family:var(--rp-font);font-size:14px;font-weight:600;}
+.sw-big .hx{font-family:var(--ff-m);font-size:11px;margin-top:3px;opacity:.85;}
+.cgrp-t{font-family:var(--rp-font);font-size:15px;font-weight:600;color:var(--rp-text);margin:4px 0 12px;}
+.cgrp-t small{font-weight:400;color:var(--rp-text2);font-size:12px;margin-left:8px;}
+.sw-split{height:92px;border-radius:10px;overflow:hidden;display:flex;border:1px solid var(--rp-border);}
+.sw-split i{flex:1;display:block;}
+.sw-meta .nm{font-family:var(--rp-font);font-size:13px;font-weight:600;color:var(--rp-text);margin-top:9px;}
+.sw-meta .role{font-family:var(--rp-font);font-size:12px;color:var(--rp-text2);margin-top:1px;}
+.sw-meta .hx{font-family:var(--ff-m);font-size:10.5px;color:var(--rp-text2);margin-top:5px;display:flex;justify-content:space-between;gap:8px;}
+.aa-tile{height:92px;border-radius:10px;display:flex;overflow:hidden;border:1px solid var(--rp-border);}
+.aa-tile i{flex:1;display:flex;align-items:center;justify-content:center;font-family:var(--rp-font);font-size:30px;font-weight:600;}
+.status-tile{height:74px;border-radius:10px;display:flex;overflow:hidden;border:1px solid var(--rp-border);}
+.status-tile i{flex:1;display:flex;align-items:center;justify-content:center;}
+
+/* ── TYPE ── */
+.type-wrap{display:grid;grid-template-columns:320px 1fr;gap:18px;}
+@media(max-width:820px){.type-wrap{grid-template-columns:1fr;}}
+.type-aa{background:var(--rp-honey);border-radius:var(--rp-rlg);padding:26px;display:flex;flex-direction:column;justify-content:space-between;min-height:360px;}
+.type-aa .big{font-family:var(--rp-font);font-size:170px;font-weight:600;line-height:.8;color:var(--rp-text);}
+.type-aa .fname{font-family:var(--rp-font);font-size:22px;font-weight:600;color:var(--rp-text);}
+.type-aa .set{font-family:var(--rp-font);font-size:14px;color:var(--rp-text);line-height:1.7;margin-top:6px;opacity:.85;}
+.type-rows{background:var(--rp-surface);border:1px solid var(--rp-border);border-radius:var(--rp-rlg);box-shadow:var(--rp-raised);overflow:hidden;}
+.type-row{display:grid;grid-template-columns:180px 1fr;gap:16px;padding:18px 24px;border-bottom:1px solid var(--rp-border);align-items:center;}
+.type-row:last-child{border-bottom:none;}
+.type-row .meta .t{font-family:var(--rp-font);font-size:13px;font-weight:600;color:var(--rp-text);}
+.type-row .meta .s{font-family:var(--rp-font);font-size:12px;color:var(--rp-text2);margin-top:2px;}
+
+/* ── SPACING ── */
+.space-wrap{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+@media(max-width:820px){.space-wrap{grid-template-columns:1fr;}}
+.space-card{background:var(--rp-surface);border:1px solid var(--rp-border);border-radius:var(--rp-rlg);box-shadow:var(--rp-raised);padding:30px;display:flex;align-items:flex-end;justify-content:space-around;gap:12px;min-height:230px;}
+.space-unit{display:flex;flex-direction:column;align-items:center;gap:12px;}
+.space-unit .bx{background:var(--rp-action);border-radius:4px;}
+.space-unit .lb{font-family:var(--rp-font);font-size:13px;font-weight:600;color:var(--rp-text);}
+.space-demo{background:var(--rp-brand-soft);border-radius:var(--rp-rlg);padding:34px;display:flex;align-items:center;justify-content:center;}
+.sd-card{background:#fde8cf;border-radius:12px;padding:16px;width:100%;max-width:300px;position:relative;}
+.sd-card .ann{position:absolute;font-family:var(--ff-m);font-size:10px;color:var(--rp-ac-orange);font-weight:400;}
+.sd-head{background:#fff;border-radius:8px 8px 0 0;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;}
+.sd-head b{font-family:var(--rp-font);font-size:14px;font-weight:600;}
+.sd-body{background:#fff;padding:12px 14px;display:flex;gap:28px;}
+.sd-body .k{font-family:var(--rp-font);font-size:11px;color:var(--rp-text2);}
+.sd-body .v{font-family:var(--rp-font);font-size:16px;font-weight:600;}
+.sd-foot{background:#eef4fc;border-radius:0 0 8px 8px;padding:10px 14px;font-family:var(--rp-font);font-size:12px;color:var(--rp-text2);}
+
+/* ── CORNERS ── */
+.corners{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+@media(max-width:820px){.corners{grid-template-columns:1fr;}}
+.corner-card{background:var(--rp-surface);border:1px solid var(--rp-border);border-radius:var(--rp-rlg);box-shadow:var(--rp-raised);overflow:hidden;}
+.corner-top{background:var(--rp-brand-soft);height:150px;position:relative;overflow:hidden;}
+.corner-top .curve{position:absolute;top:26px;left:26px;right:-2px;bottom:-2px;border-top:2.5px solid var(--rp-action);border-left:2.5px solid var(--rp-action);}
+.corner-top .n{position:absolute;right:26px;bottom:20px;font-family:var(--rp-font);font-weight:700;color:var(--rp-action);font-size:44px;letter-spacing:-.02em;}
+.corner-mid{padding:26px 22px;display:flex;align-items:center;justify-content:center;min-height:110px;}
+.corner-foot{padding:0 22px 20px;}
+.corner-foot .t{font-family:var(--rp-font);font-size:13px;font-weight:600;color:var(--rp-text);}
+.corner-foot .r{font-family:var(--rp-font);font-size:12px;color:var(--rp-text2);margin-top:2px;}
+
+/* ── SHADOWS ── */
+.shadows{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+@media(max-width:820px){.shadows{grid-template-columns:1fr;}}
+.shadow-card{border:1px solid var(--rp-border);border-radius:var(--rp-rlg);overflow:hidden;}
+.shadow-half{min-height:170px;display:flex;align-items:center;justify-content:center;padding:32px 26px;}
+.shadow-half.lt{background:var(--rp-surface);}
+.shadow-half.dk{background:#191919;}
+.shadow-foot{padding:14px 20px;background:var(--rp-surface);border-top:1px solid var(--rp-border);}
+.shadow-foot .t{font-family:var(--rp-font);font-size:13px;font-weight:600;color:var(--rp-text);}
+.shadow-foot .r{font-family:var(--rp-font);font-size:12px;color:var(--rp-text2);margin-top:1px;}
+
+/* ── ICONS ── */
+.icon-heroes{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px;}
+@media(max-width:820px){.icon-heroes{grid-template-columns:1fr;}}
+.icon-hero{background:var(--rp-blue);border-radius:var(--rp-rlg);min-height:230px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;}
+.icon-hero .tile{width:84px;height:84px;border-radius:20px;display:flex;align-items:center;justify-content:center;}
+.icon-hero .tile.rest{background:rgba(255,255,255,.12);}
+.icon-hero .tile.rest .ic{width:46px;height:46px;color:#fff;}
+.icon-hero .tile.act{background:var(--rp-honey);}
+.icon-hero .tile.act .ic{width:46px;height:46px;color:var(--rp-blue);}
+.icon-hero .cap{font-family:var(--rp-font);font-size:15px;font-weight:600;color:#fff;}
+.icon-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:4px 8px;}
+.icon-cell{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 6px;border-radius:10px;transition:background .15s;}
+.icon-cell:hover{background:var(--rp-canvas);}
+.icon-cell .ic{width:26px;height:26px;color:var(--rp-text);}
+.icon-cell .nm{font-family:var(--rp-font);font-size:11px;color:var(--rp-text2);text-align:center;line-height:1.25;}
+.icon-sub{font-family:var(--rp-font);font-size:14px;font-weight:600;color:var(--rp-text);margin:18px 0 6px;}
+
+/* ═══ RP COMPONENTS ═══ */
+/* buttons */
+.rp-btn{font-family:var(--rp-font);font-size:14px;font-weight:600;line-height:1;padding:10px 16px;border-radius:var(--rp-rmd);border:1px solid transparent;cursor:none;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;}
+.rp-btn.pri{background:var(--rp-action);color:#fff;}
+.rp-btn.pri.hov{background:var(--rp-action-hover);}
+.rp-btn.pri.foc{box-shadow:var(--rp-focus);}
+.rp-btn.pri.dis{background:#e7eefb;color:var(--rp-text-dis);}
+.rp-btn.sec{background:#fff;color:var(--rp-text);border-color:var(--rp-border-strong);}
+.rp-btn.sec.hov{background:var(--rp-canvas);}
+.rp-btn.sec.foc{box-shadow:var(--rp-focus);}
+.rp-btn.sec.dis{background:#fff;color:var(--rp-text-dis);border-color:var(--rp-border);}
+.rp-btn.dan{background:#fff;color:var(--rp-da-t);border-color:#f3b4ad;}
+.rp-btn.dan.hov{background:var(--rp-da-bg);}
+.rp-btn.dan.foc{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--rp-da-t);}
+.rp-btn.dan.dis{color:var(--rp-text-dis);border-color:var(--rp-border);}
+.rp-btn.lnk{background:transparent;color:var(--rp-link);border:none;padding:10px 8px;}
+.rp-btn.lnk.hov{text-decoration:underline;}
+.rp-btn.lnk.foc{box-shadow:var(--rp-focus);border-radius:6px;}
+.rp-btn.lnk.dis{color:var(--rp-text-dis);}
+.st-lab{font-family:var(--ff-m);font-size:.55rem;letter-spacing:.08em;text-transform:uppercase;color:var(--rp-text-dis);width:100%;margin:2px 0 -6px;}
+.btn-states{display:flex;gap:12px;flex-wrap:wrap;align-items:center;}
+.btn-col{display:flex;flex-direction:column;align-items:center;gap:7px;}
+.btn-col .k{font-family:var(--ff-m);font-size:.52rem;letter-spacing:.06em;text-transform:uppercase;color:var(--rp-text-dis);}
+
+/* field */
+.rp-field{display:flex;flex-direction:column;gap:6px;min-width:150px;}
+.rp-field label{font-family:var(--rp-font);font-size:13px;font-weight:600;color:var(--rp-text);}
+.rp-input{font-family:var(--rp-font);font-size:14px;color:var(--rp-text);background:#fff;border:1px solid var(--rp-border-strong);border-radius:var(--rp-rmd);padding:9px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.rp-input.ph{color:var(--rp-text-dis);}
+.rp-input.foc{border-color:var(--rp-action);box-shadow:0 0 0 3px rgba(10,96,208,.14);}
+.rp-input.err{border-color:var(--rp-da-t);}
+.rp-input.dis{background:var(--rp-muted);color:var(--rp-text-dis);border-color:var(--rp-border);}
+.rp-input .ic{width:16px;height:16px;color:var(--rp-text2);}
+.rp-input.ta{min-height:76px;align-items:flex-start;}
+.field-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;}
+@media(max-width:1000px){.field-grid{grid-template-columns:repeat(2,1fr);}}
+
+/* avatar */
+.rp-av{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--rp-font);font-size:13px;font-weight:600;flex-shrink:0;}
+.rp-av.green{background:var(--rp-su-bg);color:var(--rp-su-t);}
+.rp-av.blue{background:var(--rp-brand-soft);color:var(--rp-blue);}
+.rp-av.honey{background:var(--rp-honey);color:var(--rp-wa-t);}
+.rp-av.mint{background:#d4f3e8;color:var(--rp-green);}
+.rp-av.photo{background:linear-gradient(135deg,#2b3a4d,#7c5b43);color:#fff;font-size:0;}
+
+/* badge */
+.rp-badge{display:inline-flex;align-items:center;gap:6px;font-family:var(--rp-font);font-size:12px;font-weight:500;padding:4px 9px;border-radius:var(--rp-rfull);line-height:1;}
+.rp-badge .dot{width:6px;height:6px;border-radius:50%;background:currentColor;}
+.rp-badge.su{background:var(--rp-su-bg);color:var(--rp-su-t);}
+.rp-badge.wa{background:var(--rp-wa-bg);color:var(--rp-wa-t);}
+.rp-badge.rf{background:var(--rp-rf-bg);color:var(--rp-rf-t);}
+.rp-badge.da{background:var(--rp-da-bg);color:var(--rp-da-t);}
+.rp-badge.bl{background:var(--rp-brand-soft);color:var(--rp-blue);}
+.rp-badge.nt{background:var(--rp-muted);color:var(--rp-text2);}
+.rp-count{min-width:18px;height:18px;padding:0 5px;border-radius:var(--rp-rfull);background:var(--rp-muted);color:var(--rp-text2);font-family:var(--rp-font);font-size:11px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;}
+.rp-tag{display:inline-flex;align-items:center;gap:6px;background:var(--rp-wa-bg);color:var(--rp-wa-t);font-family:var(--rp-font);font-size:12px;font-weight:500;padding:4px 9px;border-radius:var(--rp-rfull);}
+.rp-tag .ic{width:12px;height:12px;cursor:none;}
+
+/* choice */
+.rp-choice{display:flex;align-items:center;gap:9px;font-family:var(--rp-font);font-size:14px;color:var(--rp-text);}
+.rp-check{width:18px;height:18px;border-radius:5px;border:1.5px solid var(--rp-border-strong);display:flex;align-items:center;justify-content:center;}
+.rp-check.on{background:var(--rp-action);border-color:var(--rp-action);}
+.rp-check.on .ic{width:12px;height:12px;color:#fff;}
+.rp-radio{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--rp-border-strong);display:flex;align-items:center;justify-content:center;}
+.rp-radio.on{border-color:var(--rp-action);border-width:2px;}
+.rp-radio.on::after{content:'';width:9px;height:9px;border-radius:50%;background:var(--rp-action);}
+.rp-toggle{width:34px;height:20px;border-radius:999px;background:#cdd8e8;position:relative;transition:background .2s;}
+.rp-toggle::after{content:'';position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:left .2s;}
+.rp-toggle.on{background:var(--rp-green);}
+.rp-toggle.on::after{left:16px;}
+.choice-grid{display:grid;grid-template-columns:auto auto;gap:18px 40px;width:max-content;}
+
+/* tab */
+.rp-tabs{display:flex;gap:22px;border-bottom:1px solid var(--rp-border);}
+.rp-tab{font-family:var(--rp-font);font-size:14px;font-weight:600;color:var(--rp-text2);padding:0 0 10px;position:relative;cursor:none;}
+.rp-tab.on{color:var(--rp-action);}
+.rp-tab.on::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--rp-action);border-radius:2px;}
+.rp-seg-chip{font-family:var(--rp-font);font-size:13px;font-weight:600;padding:5px 11px;border-radius:7px;}
+.rp-seg-chip.out{border:1px solid var(--rp-border-strong);color:var(--rp-text2);}
+.rp-seg-chip.fill{background:var(--rp-action);color:#fff;}
+
+/* icon button */
+.rp-ib{width:34px;height:34px;border-radius:var(--rp-rmd);display:flex;align-items:center;justify-content:center;cursor:none;}
+.rp-ib .ic{width:18px;height:18px;}
+.rp-ib.plain{color:var(--rp-text2);background:transparent;}
+.rp-ib.plain.hov{background:var(--rp-canvas);color:var(--rp-text);}
+.rp-ib.brand{background:rgba(255,255,255,.14);color:#fff;}
+.rp-ib.brand.on{background:var(--rp-honey);color:var(--rp-blue);}
+.ib-blue{background:var(--rp-blue);padding:12px;border-radius:12px;display:inline-flex;gap:10px;}
+
+/* segmented control */
+.rp-seg{display:inline-flex;background:var(--rp-muted);border-radius:var(--rp-rmd);padding:3px;gap:2px;}
+.rp-seg b{font-family:var(--rp-font);font-size:13px;font-weight:600;color:var(--rp-text2);padding:6px 14px;border-radius:6px;cursor:none;}
+.rp-seg b.on{background:#fff;color:var(--rp-text);box-shadow:0 1px 2px rgba(16,32,58,.12);}
+
+/* menu item */
+.rp-mi{font-family:var(--rp-font);font-size:14px;font-weight:500;color:var(--rp-text);padding:9px 12px;border-radius:var(--rp-rmd);min-width:150px;cursor:none;}
+.rp-mi.hov{background:var(--rp-canvas);}
+.rp-mi.on{background:var(--rp-brand-soft);color:var(--rp-blue);font-weight:600;}
+.rp-mi.dan{color:var(--rp-da-t);}
+
+/* menu */
+.rp-menu{background:#fff;border:1px solid var(--rp-border);border-radius:var(--rp-rlg);box-shadow:var(--rp-float);padding:6px;width:210px;}
+.rp-menu .it{font-family:var(--rp-font);font-size:14px;font-weight:500;color:var(--rp-text);padding:9px 12px;border-radius:8px;cursor:none;}
+.rp-menu .it.on{background:var(--rp-brand-soft);color:var(--rp-blue);font-weight:600;}
+.rp-menu .it.dan{color:var(--rp-da-t);}
+
+/* toast */
+.rp-toast{display:flex;align-items:center;gap:11px;background:#fff;border:1px solid var(--rp-border);border-radius:var(--rp-rmd);box-shadow:var(--rp-raised);padding:12px 14px;width:320px;max-width:100%;}
+.rp-toast .ic.lead{width:20px;height:20px;flex-shrink:0;}
+.rp-toast .msg{font-family:var(--rp-font);font-size:14px;font-weight:500;color:var(--rp-text);flex:1;}
+.rp-toast .act{font-family:var(--rp-font);font-size:14px;font-weight:600;color:var(--rp-link);cursor:none;}
+.rp-toast.err .act{color:var(--rp-da-t);}
+
+/* inbox: rail item */
+.rp-railstrip{background:var(--rp-blue);border-radius:16px;padding:14px;display:inline-flex;gap:12px;}
+.rp-railitem{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;cursor:none;}
+.rp-railitem .ic{width:22px;height:22px;color:#fff;}
+.rp-railitem.hov{background:rgba(255,255,255,.12);}
+.rp-railitem.on{background:var(--rp-honey);}
+.rp-railitem.on .ic{color:var(--rp-blue);}
+
+/* conversation */
+.rp-conv{display:flex;gap:11px;padding:14px 16px;border-radius:0;align-items:flex-start;}
+.rp-conv:not(:last-child){margin-bottom:12px;}
+.rp-conv.sel{background:var(--rp-brand-soft);}
+.rp-conv.hl{background:var(--rp-highlight-strong);}
+.rp-conv .body{flex:1;min-width:0;}
+.rp-conv .top{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.rp-conv .nm{font-family:var(--rp-font);font-size:14px;font-weight:600;color:var(--rp-text);display:flex;align-items:center;gap:5px;}
+.rp-conv .nm .vf{width:13px;height:13px;color:var(--rp-action);}
+.rp-conv .tm{font-family:var(--rp-font);font-size:12px;color:var(--rp-text2);white-space:nowrap;}
+.rp-conv .role{font-family:var(--rp-font);font-size:12px;color:var(--rp-text2);margin-top:1px;}
+.rp-conv .pv{font-family:var(--rp-font);font-size:13px;color:var(--rp-text2);margin-top:7px;line-height:1.4;}
+
+/* message */
+.msg-stage{display:flex;flex-direction:column;gap:14px;}
+.rp-msg{max-width:330px;}
+.rp-msg.left{align-self:flex-start;}
+.rp-msg.right{align-self:flex-end;display:flex;gap:10px;align-items:flex-end;}
+.rp-bub{padding:10px 13px;border-radius:12px;font-family:var(--rp-font);font-size:14px;line-height:1.45;color:var(--rp-text);}
+.rp-bub.cust{background:var(--rp-muted);}
+.rp-bub.team{background:var(--rp-highlight-strong);}
+.rp-bub.note{background:var(--rp-highlight-strong);}
+.rp-bub.note .nh{display:flex;align-items:center;gap:6px;font-weight:600;font-size:13px;margin-bottom:3px;}
+.rp-bub.note .nh .ic{width:13px;height:13px;}
+.rp-time{font-family:var(--rp-font);font-size:11px;color:var(--rp-text2);margin-top:5px;}
+.rp-action-pill{display:inline-flex;align-items:center;gap:7px;background:var(--rp-highlight-strong);color:var(--rp-wa-t);font-family:var(--rp-font);font-size:13px;font-weight:600;padding:8px 13px;border-radius:var(--rp-rfull);}
+.rp-action-pill .ic{width:15px;height:15px;}
+
+/* composer */
+.rp-composer{border:1px solid var(--rp-border-strong);border-radius:var(--rp-rmd);overflow:hidden;background:#fff;}
+.rp-composer.note{background:var(--rp-highlight);}
+.rp-comp-tabs{display:flex;gap:18px;padding:12px 16px 0;border-bottom:1px solid var(--rp-border);}
+.rp-comp-tabs .ct{font-family:var(--rp-font);font-size:13px;font-weight:600;color:var(--rp-text2);padding-bottom:10px;position:relative;display:flex;align-items:center;gap:6px;}
+.rp-comp-tabs .ct .ic{width:15px;height:15px;}
+.rp-comp-tabs .ct.on{color:var(--rp-action);}
+.rp-composer.note .ct.on{color:var(--rp-wa-t);}
+.rp-comp-tabs .ct.on::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:2px;background:currentColor;border-radius:2px;}
+.rp-comp-body{padding:14px 16px;font-family:var(--rp-font);font-size:14px;color:var(--rp-text-dis);min-height:40px;}
+.rp-comp-foot{display:flex;align-items:center;justify-content:space-between;padding:10px 14px 12px;}
+.rp-comp-tools{display:flex;gap:4px;}
+.rp-comp-tools .rp-ib{width:30px;height:30px;}
+.rp-comp-tools .rp-ib .ic{width:17px;height:17px;}
+
+/* thread header */
+.rp-thead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+.rp-thead .ti{font-family:var(--rp-font);font-size:16px;font-weight:600;color:var(--rp-text);}
+.rp-select{display:inline-flex;align-items:center;gap:7px;font-family:var(--rp-font);font-size:13px;color:var(--rp-text2);border:1px solid var(--rp-border-strong);border-radius:var(--rp-rmd);padding:7px 11px;}
+.rp-select .ic{width:14px;height:14px;}
+
+/* rail (full) */
+.rp-rail{width:68px;background:var(--rp-blue);border-radius:16px;padding:12px 0;display:flex;flex-direction:column;align-items:center;gap:10px;min-height:360px;}
+.rp-rail .brand{width:34px;height:34px;border-radius:10px;background:var(--rp-green);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--rp-font);font-size:12px;font-weight:700;margin-bottom:6px;}
+.rp-rail .ri{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;}
+.rp-rail .ri .ic{width:20px;height:20px;color:rgba(255,255,255,.85);}
+.rp-rail .ri.on{background:var(--rp-honey);}
+.rp-rail .ri.on .ic{color:var(--rp-blue);}
+.rp-rail .sp{flex:1;}
+
+/* side menu */
+.rp-sidemenu{background:#fff;border:1px solid var(--rp-border);border-radius:var(--rp-rlg);box-shadow:var(--rp-raised);padding:14px;width:220px;}
+.rp-sidemenu .h{font-family:var(--rp-font);font-size:15px;font-weight:600;color:var(--rp-text);padding:4px 10px 12px;}
+.rp-sidemenu .si{font-family:var(--rp-font);font-size:14px;color:var(--rp-text);padding:9px 10px;border-radius:8px;}
+.rp-sidemenu .si.on{background:var(--rp-brand-soft);color:var(--rp-blue);font-weight:600;}
+
+/* customer header */
+.rp-custhead{background:var(--rp-blue);border-radius:var(--rp-rlg);padding:18px;color:#fff;max-width:340px;}
+.rp-custhead .top{display:flex;gap:11px;align-items:center;}
+.rp-custhead .nm{font-family:var(--rp-font);font-size:16px;font-weight:600;}
+.rp-custhead .em{font-family:var(--rp-font);font-size:13px;color:rgba(255,255,255,.8);}
+.rp-custhead .meta{display:flex;gap:16px;margin:14px 0;font-family:var(--rp-font);font-size:12px;color:rgba(255,255,255,.85);}
+.rp-custhead .meta span{display:flex;align-items:center;gap:5px;}
+.rp-custhead .meta .ic{width:14px;height:14px;}
+.rp-custhead .acts{display:flex;gap:8px;}
+.rp-custhead .acts i{width:34px;height:34px;border-radius:8px;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;}
+.rp-custhead .acts .ic{width:16px;height:16px;color:#fff;}
+.rp-custhead .av{background:rgba(255,255,255,.9);color:var(--rp-blue);}
+
+/* section header */
+.rp-sechead{display:flex;align-items:center;justify-content:space-between;padding:14px 4px;border-bottom:1px solid var(--rp-border);}
+.rp-sechead .t{font-family:var(--rp-font);font-size:16px;font-weight:600;color:var(--rp-text);}
+.rp-sechead .ic{width:18px;height:18px;color:var(--rp-text2);}
+
+/* metric */
+.rp-metric{background:#fff;border:1px solid var(--rp-border);border-radius:var(--rp-rlg);box-shadow:var(--rp-raised);padding:16px 18px;min-width:170px;}
+.rp-metric .k{font-family:var(--rp-font);font-size:12px;color:var(--rp-text2);}
+.rp-metric .v{font-family:var(--rp-font);font-size:24px;font-weight:600;color:var(--rp-text);margin-top:4px;letter-spacing:-.01em;}
+.rp-metric .d{font-family:var(--rp-font);font-size:12px;margin-top:6px;display:flex;align-items:center;gap:4px;}
+.rp-metric .d .ic{width:13px;height:13px;}
+.rp-metric .d.up{color:var(--rp-su-t);}
+.rp-metric .d.dn{color:var(--rp-da-t);}
+.rp-metric .d i{color:var(--rp-text2);font-style:normal;}
+
+/* order card */
+.rp-order{background:#fff;border:1px solid var(--rp-border);border-radius:var(--rp-rlg);overflow:hidden;width:290px;box-shadow:var(--rp-raised);}
+.rp-order .oh{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 10px;}
+.rp-order .oh b{font-family:var(--rp-font);font-size:14px;font-weight:600;}
+.rp-order .ob{display:flex;gap:30px;padding:0 16px 14px;}
+.rp-order .ob .k{font-family:var(--rp-font);font-size:11px;color:var(--rp-text2);}
+.rp-order .ob .v{font-family:var(--rp-font);font-size:15px;font-weight:600;margin-top:2px;}
+.rp-order .of{background:var(--rp-muted);padding:11px 16px;display:flex;justify-content:space-between;font-family:var(--rp-font);font-size:12px;color:var(--rp-text2);}
+.rp-order .of b{color:var(--rp-text);font-weight:600;}
+
+/* list row */
+.rp-listrow{padding:12px 14px;border-bottom:1px solid var(--rp-border);border-radius:8px;}
+.rp-listrow.sel{background:var(--rp-brand-soft);border-color:transparent;}
+.rp-listrow .t{font-family:var(--rp-font);font-size:14px;font-weight:600;color:var(--rp-text);}
+.rp-listrow .s{font-family:var(--rp-font);font-size:13px;color:var(--rp-text2);margin-top:2px;}
+
+/* line item */
+.rp-lines{max-width:440px;}
+.rp-lineitem{display:flex;align-items:center;gap:12px;padding:14px 2px;border-bottom:1px solid var(--rp-border);}
+.rp-lineitem .th{width:40px;height:40px;border-radius:8px;background:linear-gradient(135deg,#c0392b,#e74c3c);flex-shrink:0;}
+.rp-lineitem .nm{font-family:var(--rp-font);font-size:13px;color:var(--rp-text);flex:1;}
+.rp-lineitem .nm a{display:block;color:var(--rp-link);font-weight:600;margin-top:2px;}
+.rp-lineitem .pr{font-family:var(--rp-font);font-size:14px;font-weight:600;}
+.rp-sumrow{display:flex;justify-content:space-between;padding:11px 2px;font-family:var(--rp-font);font-size:14px;color:var(--rp-text2);}
+.rp-sumrow.total{background:var(--rp-muted);border-radius:8px;padding:12px 14px;margin-top:4px;color:var(--rp-text);font-weight:600;}
+
+/* window header */
+.rp-winhead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:4px 2px 16px;border-bottom:1px solid var(--rp-border);max-width:420px;}
+.rp-winhead .t{font-family:var(--rp-font);font-size:18px;font-weight:600;color:var(--rp-text);display:flex;align-items:center;gap:10px;}
+.rp-winhead .s{font-family:var(--rp-font);font-size:13px;color:var(--rp-text2);margin-top:5px;}
+.rp-winhead .x{width:18px;height:18px;color:var(--rp-text2);cursor:none;}
+
+/* table cell */
+.rp-tablecells{display:flex;flex-wrap:wrap;gap:0;border:1px solid var(--rp-border);border-radius:10px;overflow:hidden;}
+.rp-tc{flex:1;min-width:150px;padding:14px 16px;border-right:1px solid var(--rp-border);font-family:var(--rp-font);font-size:14px;color:var(--rp-text);display:flex;align-items:center;gap:10px;}
+.rp-tc:last-child{border-right:none;}
+.rp-tc.head{background:var(--rp-muted);color:var(--rp-text2);font-weight:500;}
+.rp-tc .g{color:var(--rp-su-t);font-weight:600;}
+.rp-tc .r{color:var(--rp-da-t);font-weight:600;}
+.rp-bar-mini{flex:1;height:8px;background:var(--rp-muted);border-radius:4px;overflow:hidden;}
+.rp-bar-mini i{display:block;height:100%;width:80%;background:var(--rp-green);border-radius:4px;}
+
+/* bar chart */
+.rp-chart{max-width:640px;}
+.rp-legend{display:flex;gap:18px;margin-bottom:18px;}
+.rp-legend span{font-family:var(--rp-font);font-size:12px;color:var(--rp-text2);display:flex;align-items:center;gap:6px;}
+.rp-legend .dot{width:8px;height:8px;border-radius:50%;}
+.rp-plot{display:flex;gap:10px;height:230px;}
+.rp-yaxis{display:flex;flex-direction:column;justify-content:space-between;font-family:var(--rp-font);font-size:11px;color:var(--rp-text2);padding-bottom:22px;text-align:right;width:28px;}
+.rp-bars{flex:1;display:flex;align-items:flex-end;justify-content:space-between;border-left:1px solid var(--rp-border);border-bottom:1px solid var(--rp-border);padding:0 6px;position:relative;}
+.rp-daygroup{display:flex;flex-direction:column;align-items:center;gap:0;height:100%;justify-content:flex-end;flex:1;}
+.rp-triplet{display:flex;align-items:flex-end;gap:3px;height:100%;}
+.rp-triplet i{width:11px;border-radius:3px 3px 0 0;display:block;}
+.rp-daygroup .dl{font-family:var(--rp-font);font-size:10.5px;color:var(--rp-text2);margin-top:7px;white-space:nowrap;}
+
+/* scenario card */
+.rp-scenario{border:1px solid var(--rp-border);border-radius:var(--rp-rlg);background:#fff;overflow:hidden;max-width:440px;box-shadow:var(--rp-raised);}
+.rp-scen-head{display:flex;align-items:center;gap:13px;padding:16px 18px;}
+.rp-scen-head .tile{width:40px;height:40px;border-radius:10px;background:var(--rp-brand-soft);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.rp-scen-head .tile .ic{width:20px;height:20px;color:var(--rp-blue);}
+.rp-scen-head .tx{flex:1;}
+.rp-scen-head .tx b{font-family:var(--rp-font);font-size:15px;font-weight:600;color:var(--rp-text);}
+.rp-scen-head .tx p{font-family:var(--rp-font);font-size:13px;color:var(--rp-text2);margin-top:2px;}
+.rp-scen-head .cv{width:16px;height:16px;color:var(--rp-text2);}
+.rp-scen-sub{border-top:1px solid var(--rp-border);display:flex;align-items:center;gap:10px;padding:14px 18px;}
+.rp-scen-sub .drag{width:14px;height:14px;color:var(--rp-text-dis);}
+.rp-scen-sub .t{font-family:var(--rp-font);font-size:14px;font-weight:600;color:var(--rp-text);flex:1;}
+.rp-scen-sub .ic{width:16px;height:16px;color:var(--rp-text2);}
+.rp-scen-foot{border-top:1px solid var(--rp-border);padding:14px 18px;font-family:var(--rp-font);font-size:14px;font-weight:600;color:var(--rp-link);display:flex;align-items:center;gap:7px;}
+.rp-scen-foot .ic{width:15px;height:15px;}
+
+/* messenger preview */
+.rp-phone{width:280px;background:var(--rp-canvas);border-radius:16px;overflow:hidden;box-shadow:var(--rp-float);border:1px solid var(--rp-border);}
+.rp-phone .mh{background:var(--rp-blue);padding:14px 16px;display:flex;align-items:center;gap:10px;}
+.rp-phone .mh .bk{width:16px;height:16px;color:#fff;}
+.rp-phone .mh .avs{display:flex;}
+.rp-phone .mh .avs i{width:30px;height:30px;border-radius:50%;border:2px solid var(--rp-blue);background:#8aa;margin-left:-8px;display:block;}
+.rp-phone .mh .avs i:first-child{margin-left:0;}
+.rp-phone .mh .ti{color:#fff;font-family:var(--rp-font);font-size:14px;font-weight:600;}
+.rp-phone .mh .dt{color:rgba(255,255,255,.75);font-family:var(--rp-font);font-size:11px;}
+.rp-phone .bc{display:flex;align-items:center;gap:7px;padding:11px 16px;font-family:var(--rp-font);font-size:12px;color:var(--rp-text2);}
+.rp-phone .bc .ic{width:14px;height:14px;}
+.rp-phone .card{background:#fff;margin:0 12px;border-radius:12px;box-shadow:var(--rp-raised);overflow:hidden;}
+.rp-phone .card .ch{font-family:var(--rp-font);font-size:15px;font-weight:600;color:var(--rp-text);padding:16px 16px 10px;}
+.rp-phone .card .opt{display:flex;align-items:center;justify-content:space-between;padding:13px 16px;border-top:1px solid var(--rp-border);font-family:var(--rp-font);font-size:13px;color:var(--rp-text);}
+.rp-phone .card .opt .ic{width:14px;height:14px;color:var(--rp-text-dis);}
+.rp-phone .pf{text-align:center;padding:14px;font-family:var(--rp-font);font-size:12px;color:var(--rp-text2);}
+.rp-phone .pf b{color:var(--rp-link);font-weight:600;}
+
+/* footer */
+footer{border-top:1px solid var(--border);margin-top:4rem;padding:2.5rem 3rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;}
+.foot-note{font-family:var(--ff-d);font-size:.9rem;color:var(--muted2);font-weight:500;}
+.foot-links{display:flex;gap:1.5rem;font-family:var(--ff-d);font-size:.88rem;font-weight:600;}
+.foot-copy{font-family:var(--ff-m);font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);}
+
+/* ── interactive affordances (live components) ── */
+.rp-choice,.rp-tab,.rp-seg b,.rp-comp-tabs .ct,.rp-sechead,.rp-menu .it,.rp-scen-head .cv,.rp-scen-sub .ic,.rp-toast .act,.rp-input,.rp-listrow,.rp-conv,.rp-check,.rp-radio,.rp-toggle{cursor:none;user-select:none;}
+.rp-btn.pri:not(.hov):not(.foc):not(.dis):hover{background:var(--rp-action-hover);}
+.rp-btn.sec:not(.hov):not(.foc):not(.dis):hover{background:var(--rp-canvas);}
+.rp-btn.dan:not(.hov):not(.foc):not(.dis):hover{background:var(--rp-da-bg);}
+.rp-btn.lnk:not(.hov):not(.foc):not(.dis):hover{text-decoration:underline;}
+.rp-btn:not(.dis):active{transform:translateY(1px);}
+.rp-ib.plain:not(.hov):hover{background:var(--rp-canvas);color:var(--rp-text);}
+.rp-menu .it:not(.on):not(.dan):hover{background:var(--rp-canvas);}
+.rp-listrow:not(.sel):hover{background:var(--rp-canvas);}
+.rp-input:not(.dis):not(.err):hover{border-color:var(--rp-border-strong);}
+.rp-input.__f{border-color:var(--rp-action)!important;box-shadow:0 0 0 3px rgba(10,96,208,.14)!important;}
+.rp-tab,.rp-seg b,.rp-comp-tabs .ct,.rp-menu .it,.rp-choice,.rp-toast .act,.rp-scen-head .cv,.rp-sechead,.rp-conv{transition:background .18s,color .18s,box-shadow .18s,opacity .25s,transform .25s;}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1);}
+.rv.in{opacity:1;transform:none;}
+
+@media(max-width:980px){
+  .wrap{grid-template-columns:1fr;}
+  aside{display:none;}
+  main{padding:1.6rem 1.3rem 5rem;}
+  nav{padding:1rem 1.3rem;}
+}
+@media(max-width:620px){
+  .sw-row{grid-template-columns:repeat(2,1fr)!important;}
+  .field-grid{grid-template-columns:repeat(2,1fr)!important;}
+  .sw-meta,.aa-tile,.status-tile,.sw-split{min-width:0;}
+  .status-tile .rp-badge{font-size:10.5px;padding:3px 6px;gap:4px;}
+  .sw-meta .hx{flex-wrap:wrap;gap:2px 8px;}
+  .rp-card{padding:18px 15px;}
+  .type-aa{min-height:280px;}
+  .type-aa .big{font-size:120px;}
+  .choice-grid{gap:16px 24px;}
+  .btn-states{gap:10px;}
+}
+@media(max-width:440px){
+  .sw-row{grid-template-columns:1fr!important;}
+  .field-grid{grid-template-columns:1fr!important;}
+}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><symbol id="ph-user" viewBox="0 0 256 256"><path d="M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z"/></symbol><symbol id="ph-headset" viewBox="0 0 256 256"><path d="M201.89,54.66A103.43,103.43,0,0,0,128.79,24H128A104,104,0,0,0,24,128v56a24,24,0,0,0,24,24H64a24,24,0,0,0,24-24V144a24,24,0,0,0-24-24H40.36A88.12,88.12,0,0,1,190.54,65.93,87.39,87.39,0,0,1,215.65,120H192a24,24,0,0,0-24,24v40a24,24,0,0,0,24,24h24a24,24,0,0,1-24,24H136a8,8,0,0,0,0,16h56a40,40,0,0,0,40-40V128A103.41,103.41,0,0,0,201.89,54.66ZM64,136a8,8,0,0,1,8,8v40a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V136Zm128,56a8,8,0,0,1-8-8V144a8,8,0,0,1,8-8h24v56Z"/></symbol><symbol id="ph-chart-bar" viewBox="0 0 256 256"><path d="M224,200h-8V40a8,8,0,0,0-8-8H152a8,8,0,0,0-8,8V80H96a8,8,0,0,0-8,8v40H48a8,8,0,0,0-8,8v64H32a8,8,0,0,0,0,16H224a8,8,0,0,0,0-16ZM160,48h40V200H160ZM104,96h40V200H104ZM56,144H88v56H56Z"/></symbol><symbol id="ph-database" viewBox="0 0 256 256"><path d="M128,24C74.17,24,32,48.6,32,80v96c0,31.4,42.17,56,96,56s96-24.6,96-56V80C224,48.6,181.83,24,128,24Zm80,104c0,9.62-7.88,19.43-21.61,26.92C170.93,163.35,150.19,168,128,168s-42.93-4.65-58.39-13.08C55.88,147.43,48,137.62,48,128V111.36c17.06,15,46.23,24.64,80,24.64s62.94-9.68,80-24.64ZM69.61,53.08C85.07,44.65,105.81,40,128,40s42.93,4.65,58.39,13.08C200.12,60.57,208,70.38,208,80s-7.88,19.43-21.61,26.92C170.93,115.35,150.19,120,128,120s-42.93-4.65-58.39-13.08C55.88,99.43,48,89.62,48,80S55.88,60.57,69.61,53.08ZM186.39,202.92C170.93,211.35,150.19,216,128,216s-42.93-4.65-58.39-13.08C55.88,195.43,48,185.62,48,176V159.36c17.06,15,46.23,24.64,80,24.64s62.94-9.68,80-24.64V176C208,185.62,200.12,195.43,186.39,202.92Z"/></symbol><symbol id="ph-gear-six" viewBox="0 0 256 256"><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160Zm109.94-52.79a8,8,0,0,0-3.89-5.4l-29.83-17-.12-33.62a8,8,0,0,0-2.83-6.08,111.91,111.91,0,0,0-36.72-20.67,8,8,0,0,0-6.46.59L128,41.85,97.88,25a8,8,0,0,0-6.47-.6A112.1,112.1,0,0,0,54.73,45.15a8,8,0,0,0-2.83,6.07l-.15,33.65-29.83,17a8,8,0,0,0-3.89,5.4,106.47,106.47,0,0,0,0,41.56,8,8,0,0,0,3.89,5.4l29.83,17,.12,33.62a8,8,0,0,0,2.83,6.08,111.91,111.91,0,0,0,36.72,20.67,8,8,0,0,0,6.46-.59L128,214.15,158.12,231a7.91,7.91,0,0,0,3.9,1,8.09,8.09,0,0,0,2.57-.42,112.1,112.1,0,0,0,36.68-20.73,8,8,0,0,0,2.83-6.07l.15-33.65,29.83-17a8,8,0,0,0,3.89-5.4A106.47,106.47,0,0,0,237.94,107.21Zm-15,34.91-28.57,16.25a8,8,0,0,0-3,3c-.58,1-1.19,2.06-1.81,3.06a7.94,7.94,0,0,0-1.22,4.21l-.15,32.25a95.89,95.89,0,0,1-25.37,14.3L134,199.13a8,8,0,0,0-3.91-1h-.19c-1.21,0-2.43,0-3.64,0a8.08,8.08,0,0,0-4.1,1l-28.84,16.1A96,96,0,0,1,67.88,201l-.11-32.2a8,8,0,0,0-1.22-4.22c-.62-1-1.23-2-1.8-3.06a8.09,8.09,0,0,0-3-3.06l-28.6-16.29a90.49,90.49,0,0,1,0-28.26L61.67,97.63a8,8,0,0,0,3-3c.58-1,1.19-2.06,1.81-3.06a7.94,7.94,0,0,0,1.22-4.21l.15-32.25a95.89,95.89,0,0,1,25.37-14.3L122,56.87a8,8,0,0,0,4.1,1c1.21,0,2.43,0,3.64,0a8.08,8.08,0,0,0,4.1-1l28.84-16.1A96,96,0,0,1,188.12,55l.11,32.2a8,8,0,0,0,1.22,4.22c.62,1,1.23,2,1.8,3.06a8.09,8.09,0,0,0,3,3.06l28.6,16.29A90.49,90.49,0,0,1,222.9,142.12Z"/></symbol><symbol id="ph-chat-teardrop-text" viewBox="0 0 256 256"><path d="M172,112a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h68A8,8,0,0,1,172,112Zm-8,24H96a8,8,0,0,0,0,16h68a8,8,0,0,0,0-16Zm68-12A100.11,100.11,0,0,1,132,224H48a16,16,0,0,1-16-16V124a100,100,0,0,1,200,0Zm-16,0a84,84,0,0,0-168,0v84h84A84.09,84.09,0,0,0,216,124Z"/></symbol><symbol id="ph-bag" viewBox="0 0 256 256"><path d="M216,64H176a48,48,0,0,0-96,0H40A16,16,0,0,0,24,80V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V80A16,16,0,0,0,216,64ZM128,32a32,32,0,0,1,32,32H96A32,32,0,0,1,128,32Zm88,168H40V80H80V96a8,8,0,0,0,16,0V80h64V96a8,8,0,0,0,16,0V80h40Z"/></symbol><symbol id="ph-magnifying-glass" viewBox="0 0 256 256"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></symbol><symbol id="ph-caret-down" viewBox="0 0 256 256"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></symbol><symbol id="ph-caret-up" viewBox="0 0 256 256"><path d="M213.66,165.66a8,8,0,0,1-11.32,0L128,91.31,53.66,165.66a8,8,0,0,1-11.32-11.32l80-80a8,8,0,0,1,11.32,0l80,80A8,8,0,0,1,213.66,165.66Z"/></symbol><symbol id="ph-caret-left" viewBox="0 0 256 256"><path d="M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z"/></symbol><symbol id="ph-caret-right" viewBox="0 0 256 256"><path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/></symbol><symbol id="ph-caret-up-down" viewBox="0 0 256 256"><path d="M181.66,170.34a8,8,0,0,1,0,11.32l-48,48a8,8,0,0,1-11.32,0l-48-48a8,8,0,0,1,11.32-11.32L128,212.69l42.34-42.35A8,8,0,0,1,181.66,170.34Zm-96-84.68L128,43.31l42.34,42.35a8,8,0,0,0,11.32-11.32l-48-48a8,8,0,0,0-11.32,0l-48,48A8,8,0,0,0,85.66,85.66Z"/></symbol><symbol id="ph-tag" viewBox="0 0 256 256"><path d="M243.31,136,144,36.69A15.86,15.86,0,0,0,132.69,32H40a8,8,0,0,0-8,8v92.69A15.86,15.86,0,0,0,36.69,144L136,243.31a16,16,0,0,0,22.63,0l84.68-84.68a16,16,0,0,0,0-22.63Zm-96,96L48,132.69V48h84.69L232,147.31ZM96,84A12,12,0,1,1,84,72,12,12,0,0,1,96,84Z"/></symbol><symbol id="ph-pencil-simple" viewBox="0 0 256 256"><path d="M227.31,73.37,182.63,28.68a16,16,0,0,0-22.63,0L36.69,152A15.86,15.86,0,0,0,32,163.31V208a16,16,0,0,0,16,16H92.69A15.86,15.86,0,0,0,104,219.31L227.31,96a16,16,0,0,0,0-22.63ZM92.69,208H48V163.31l88-88L180.69,120ZM192,108.68,147.31,64l24-24L216,84.68Z"/></symbol><symbol id="ph-lock-simple" viewBox="0 0 256 256"><path d="M208,80H176V56a48,48,0,0,0-96,0V80H48A16,16,0,0,0,32,96V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V96A16,16,0,0,0,208,80ZM96,56a32,32,0,0,1,64,0V80H96ZM208,208H48V96H208V208Z"/></symbol><symbol id="ph-map-pin" viewBox="0 0 256 256"><path d="M128,64a40,40,0,1,0,40,40A40,40,0,0,0,128,64Zm0,64a24,24,0,1,1,24-24A24,24,0,0,1,128,128Zm0-112a88.1,88.1,0,0,0-88,88c0,31.4,14.51,64.68,42,96.25a254.19,254.19,0,0,0,41.45,38.3,8,8,0,0,0,9.18,0A254.19,254.19,0,0,0,174,200.25c27.45-31.57,42-64.85,42-96.25A88.1,88.1,0,0,0,128,16Zm0,206c-16.53-13-72-60.75-72-118a72,72,0,0,1,144,0C200,161.23,144.53,209,128,222Z"/></symbol><symbol id="ph-clock" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm64-88a8,8,0,0,1-8,8H128a8,8,0,0,1-8-8V72a8,8,0,0,1,16,0v48h48A8,8,0,0,1,192,128Z"/></symbol><symbol id="ph-x" viewBox="0 0 256 256"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></symbol><symbol id="ph-plus" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></symbol><symbol id="ph-check" viewBox="0 0 256 256"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></symbol><symbol id="ph-download-simple" viewBox="0 0 256 256"><path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z"/></symbol><symbol id="ph-dots-six-vertical" viewBox="0 0 256 256"><path d="M104,60A12,12,0,1,1,92,48,12,12,0,0,1,104,60Zm60,12a12,12,0,1,0-12-12A12,12,0,0,0,164,72ZM92,116a12,12,0,1,0,12,12A12,12,0,0,0,92,116Zm72,0a12,12,0,1,0,12,12A12,12,0,0,0,164,116ZM92,184a12,12,0,1,0,12,12A12,12,0,0,0,92,184Zm72,0a12,12,0,1,0,12,12A12,12,0,0,0,164,184Z"/></symbol><symbol id="ph-house" viewBox="0 0 256 256"><path d="M219.31,108.68l-80-80a16,16,0,0,0-22.62,0l-80,80A15.87,15.87,0,0,0,32,120v96a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V160h32v56a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V120A15.87,15.87,0,0,0,219.31,108.68ZM208,208H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48V120l80-80,80,80Z"/></symbol><symbol id="ph-arrow-up-right" viewBox="0 0 256 256"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></symbol><symbol id="ph-arrow-down-right" viewBox="0 0 256 256"><path d="M200,88V192a8,8,0,0,1-8,8H88a8,8,0,0,1,0-16h84.69L58.34,69.66A8,8,0,0,1,69.66,58.34L184,172.69V88a8,8,0,0,1,16,0Z"/></symbol><symbol id="ph-lightning" viewBox="0 0 256 256"><path d="M215.79,118.17a8,8,0,0,0-5-5.66L153.18,90.9l14.66-73.33a8,8,0,0,0-13.69-7l-112,120a8,8,0,0,0,3,13l57.63,21.61L88.16,238.43a8,8,0,0,0,13.69,7l112-120A8,8,0,0,0,215.79,118.17ZM109.37,214l10.47-52.38a8,8,0,0,0-5-9.06L62,132.71l84.62-90.66L136.16,94.43a8,8,0,0,0,5,9.06l52.8,19.8Z"/></symbol><symbol id="ph-hash" viewBox="0 0 256 256"><path d="M224,88H175.4l8.47-46.57a8,8,0,0,0-15.74-2.86l-9,49.43H111.4l8.47-46.57a8,8,0,0,0-15.74-2.86L95.14,88H48a8,8,0,0,0,0,16H92.23L83.5,152H32a8,8,0,0,0,0,16H80.6l-8.47,46.57a8,8,0,0,0,6.44,9.3A7.79,7.79,0,0,0,80,224a8,8,0,0,0,7.86-6.57l9-49.43H144.6l-8.47,46.57a8,8,0,0,0,6.44,9.3A7.79,7.79,0,0,0,144,224a8,8,0,0,0,7.86-6.57l9-49.43H208a8,8,0,0,0,0-16H163.77l8.73-48H224a8,8,0,0,0,0-16Zm-76.5,64H99.77l8.73-48h47.73Z"/></symbol><symbol id="ph-percent" viewBox="0 0 256 256"><path d="M205.66,61.64l-144,144a8,8,0,0,1-11.32-11.32l144-144a8,8,0,0,1,11.32,11.31ZM50.54,101.44a36,36,0,0,1,50.92-50.91h0a36,36,0,0,1-50.92,50.91ZM56,76A20,20,0,1,0,90.14,61.84h0A20,20,0,0,0,56,76ZM216,180a36,36,0,1,1-10.54-25.46h0A35.76,35.76,0,0,1,216,180Zm-16,0a20,20,0,1,0-5.86,14.14A19.87,19.87,0,0,0,200,180Z"/></symbol><symbol id="ph-smiley" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216ZM80,108a12,12,0,1,1,12,12A12,12,0,0,1,80,108Zm96,0a12,12,0,1,1-12-12A12,12,0,0,1,176,108Zm-1.07,48c-10.29,17.79-27.4,28-46.93,28s-36.63-10.2-46.92-28a8,8,0,1,1,13.84-8c7.47,12.91,19.21,20,33.08,20s25.61-7.1,33.07-20a8,8,0,0,1,13.86,8Z"/></symbol><symbol id="ph-paperclip" viewBox="0 0 256 256"><path d="M209.66,122.34a8,8,0,0,1,0,11.32l-82.05,82a56,56,0,0,1-79.2-79.21L147.67,35.73a40,40,0,1,1,56.61,56.55L105,193A24,24,0,1,1,71,159L154.3,74.38A8,8,0,1,1,165.7,85.6L82.39,170.31a8,8,0,1,0,11.27,11.36L192.93,81A24,24,0,1,0,159,47L59.76,147.68a40,40,0,1,0,56.53,56.62l82.06-82A8,8,0,0,1,209.66,122.34Z"/></symbol><symbol id="ph-user-circle" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24ZM74.08,197.5a64,64,0,0,1,107.84,0,87.83,87.83,0,0,1-107.84,0ZM96,120a32,32,0,1,1,32,32A32,32,0,0,1,96,120Zm97.76,66.41a79.66,79.66,0,0,0-36.06-28.75,48,48,0,1,0-59.4,0,79.66,79.66,0,0,0-36.06,28.75,88,88,0,1,1,131.52,0Z"/></symbol><symbol id="ph-check-circle" viewBox="0 0 256 256"><path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></symbol><symbol id="ph-trash" viewBox="0 0 256 256"><path d="M216,48H176V40a24,24,0,0,0-24-24H104A24,24,0,0,0,80,40v8H40a8,8,0,0,0,0,16h8V208a16,16,0,0,0,16,16H192a16,16,0,0,0,16-16V64h8a8,8,0,0,0,0-16ZM96,40a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96Zm96,168H64V64H192ZM112,104v64a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Zm48,0v64a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Z"/></symbol><symbol id="ph-squares-four" viewBox="0 0 256 256"><path d="M104,40H56A16,16,0,0,0,40,56v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,104,40Zm0,64H56V56h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,200,40Zm0,64H152V56h48v48Zm-96,32H56a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,104,136Zm0,64H56V152h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,200,136Zm0,64H152V152h48v48Z"/></symbol><symbol id="ph-faders-horizontal" viewBox="0 0 256 256"><path d="M176,80a8,8,0,0,1,8-8h32a8,8,0,0,1,0,16H184A8,8,0,0,1,176,80ZM40,88H144v16a8,8,0,0,0,16,0V56a8,8,0,0,0-16,0V72H40a8,8,0,0,0,0,16Zm176,80H120a8,8,0,0,0,0,16h96a8,8,0,0,0,0-16ZM88,144a8,8,0,0,0-8,8v16H40a8,8,0,0,0,0,16H80v16a8,8,0,0,0,16,0V152A8,8,0,0,0,88,144Z"/></symbol><symbol id="ph-arrow-u-up-left" viewBox="0 0 256 256"><path d="M232,144a64.07,64.07,0,0,1-64,64H80a8,8,0,0,1,0-16h88a48,48,0,0,0,0-96H51.31l34.35,34.34a8,8,0,0,1-11.32,11.32l-48-48a8,8,0,0,1,0-11.32l48-48A8,8,0,0,1,85.66,45.66L51.31,80H168A64.07,64.07,0,0,1,232,144Z"/></symbol><symbol id="ph-copy" viewBox="0 0 256 256"><path d="M216,32H88a8,8,0,0,0-8,8V80H40a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H168a8,8,0,0,0,8-8V176h40a8,8,0,0,0,8-8V40A8,8,0,0,0,216,32ZM160,208H48V96H160Zm48-48H176V88a8,8,0,0,0-8-8H96V48H208Z"/></symbol><symbol id="ph-arrow-square-out" viewBox="0 0 256 256"><path d="M224,104a8,8,0,0,1-16,0V59.32l-66.33,66.34a8,8,0,0,1-11.32-11.32L196.68,48H152a8,8,0,0,1,0-16h64a8,8,0,0,1,8,8Zm-40,24a8,8,0,0,0-8,8v72H48V80h72a8,8,0,0,0,0-16H48A16,16,0,0,0,32,80V208a16,16,0,0,0,16,16H176a16,16,0,0,0,16-16V136A8,8,0,0,0,184,128Z"/></symbol><symbol id="ph-package" viewBox="0 0 256 256"><path d="M223.68,66.15,135.68,18a15.88,15.88,0,0,0-15.36,0l-88,48.17a16,16,0,0,0-8.32,14v95.64a16,16,0,0,0,8.32,14l88,48.17a15.88,15.88,0,0,0,15.36,0l88-48.17a16,16,0,0,0,8.32-14V80.18A16,16,0,0,0,223.68,66.15ZM128,32l80.34,44-29.77,16.3-80.35-44ZM128,120,47.66,76l33.9-18.56,80.34,44ZM40,90l80,43.78v85.79L40,175.82Zm176,85.78h0l-80,43.79V133.82l32-17.51V152a8,8,0,0,0,16,0V107.55L216,90v85.77Z"/></symbol><symbol id="ph-question" viewBox="0 0 256 256"><path d="M140,180a12,12,0,1,1-12-12A12,12,0,0,1,140,180ZM128,72c-22.06,0-40,16.15-40,36v4a8,8,0,0,0,16,0v-4c0-11,10.77-20,24-20s24,9,24,20-10.77,20-24,20a8,8,0,0,0-8,8v8a8,8,0,0,0,16,0v-.72c18.24-3.35,32-17.9,32-35.28C168,88.15,150.06,72,128,72Zm104,56A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></symbol><symbol id="ph-warning-circle" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm-8-80V80a8,8,0,0,1,16,0v56a8,8,0,0,1-16,0Zm20,36a12,12,0,1,1-12-12A12,12,0,0,1,140,172Z"/></symbol><symbol id="ph-envelope-simple" viewBox="0 0 256 256"><path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64ZM216,192H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z"/></symbol><symbol id="ph-phone" viewBox="0 0 256 256"><path d="M222.37,158.46l-47.11-21.11-.13-.06a16,16,0,0,0-15.17,1.4,8.12,8.12,0,0,0-.75.56L134.87,160c-15.42-7.49-31.34-23.29-38.83-38.51l20.78-24.71c.2-.25.39-.5.57-.77a16,16,0,0,0,1.32-15.06l0-.12L97.54,33.64a16,16,0,0,0-16.62-9.52A56.26,56.26,0,0,0,32,80c0,79.4,64.6,144,144,144a56.26,56.26,0,0,0,55.88-48.92A16,16,0,0,0,222.37,158.46ZM176,208A128.14,128.14,0,0,1,48,80,40.2,40.2,0,0,1,82.87,40a.61.61,0,0,0,0,.12l21,47L83.2,111.86a6.13,6.13,0,0,0-.57.77,16,16,0,0,0-1,15.7c9.06,18.53,27.73,37.06,46.46,46.11a16,16,0,0,0,15.75-1.14,8.44,8.44,0,0,0,.74-.56L168.89,152l47,21.05h0s.08,0,.11,0A40.21,40.21,0,0,1,176,208Z"/></symbol><symbol id="ph-notepad" viewBox="0 0 256 256"><path d="M168,128a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,128Zm-8,24H96a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16ZM216,40V200a32,32,0,0,1-32,32H72a32,32,0,0,1-32-32V40a8,8,0,0,1,8-8H72V24a8,8,0,0,1,16,0v8h32V24a8,8,0,0,1,16,0v8h32V24a8,8,0,0,1,16,0v8h24A8,8,0,0,1,216,40Zm-16,8H184v8a8,8,0,0,1-16,0V48H136v8a8,8,0,0,1-16,0V48H88v8a8,8,0,0,1-16,0V48H56V200a16,16,0,0,0,16,16H184a16,16,0,0,0,16-16Z"/></symbol><symbol id="ph-list" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"/></symbol><symbol id="ph-sliders-horizontal" viewBox="0 0 256 256"><path d="M40,88H73a32,32,0,0,0,62,0h81a8,8,0,0,0,0-16H135a32,32,0,0,0-62,0H40a8,8,0,0,0,0,16Zm64-24A16,16,0,1,1,88,80,16,16,0,0,1,104,64ZM216,168H199a32,32,0,0,0-62,0H40a8,8,0,0,0,0,16h97a32,32,0,0,0,62,0h17a8,8,0,0,0,0-16Zm-48,24a16,16,0,1,1,16-16A16,16,0,0,1,168,192Z"/></symbol><symbol id="phf-squares-four" viewBox="0 0 256 256"><path d="M120,56v48a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V56A16,16,0,0,1,56,40h48A16,16,0,0,1,120,56Zm80-16H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,200,40Zm-96,96H56a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,104,136Zm96,0H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,200,136Z"/></symbol><symbol id="phf-chat-teardrop-text" viewBox="0 0 256 256"><path d="M132,24A100.11,100.11,0,0,0,32,124v84a16,16,0,0,0,16,16h84a100,100,0,0,0,0-200Zm32,128H96a8,8,0,0,1,0-16h68a8,8,0,0,1,0,16Zm0-32H96a8,8,0,0,1,0-16h68a8,8,0,0,1,0,16Z"/></symbol><symbol id="phf-check-circle" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm45.66,85.66-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32Z"/></symbol><symbol id="phf-warning-circle" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm-8,56a8,8,0,0,1,16,0v56a8,8,0,0,1-16,0Zm8,104a12,12,0,1,1,12-12A12,12,0,0,1,128,184Z"/></symbol><symbol id="phf-lightning" viewBox="0 0 256 256"><path d="M213.85,125.46l-112,120a8,8,0,0,1-13.69-7l14.66-73.33L45.19,143.49a8,8,0,0,1-3-13l112-120a8,8,0,0,1,13.69,7L153.18,90.9l57.63,21.61a8,8,0,0,1,3,12.95Z"/></symbol><symbol id="phf-headset" viewBox="0 0 256 256"><path d="M232,128v80a40,40,0,0,1-40,40H136a8,8,0,0,1,0-16h56a24,24,0,0,0,24-24H192a24,24,0,0,1-24-24V144a24,24,0,0,1,24-24h23.65A88,88,0,0,0,66,65.54,87.29,87.29,0,0,0,40.36,120H64a24,24,0,0,1,24,24v40a24,24,0,0,1-24,24H48a24,24,0,0,1-24-24V128A104.11,104.11,0,0,1,201.89,54.66,103.41,103.41,0,0,1,232,128Z"/></symbol><symbol id="phf-gear-six" viewBox="0 0 256 256"><path d="M237.94,107.21a8,8,0,0,0-3.89-5.4l-29.83-17-.12-33.62a8,8,0,0,0-2.83-6.08,111.91,111.91,0,0,0-36.72-20.67,8,8,0,0,0-6.46.59L128,41.85,97.88,25a8,8,0,0,0-6.47-.6A111.92,111.92,0,0,0,54.73,45.15a8,8,0,0,0-2.83,6.07l-.15,33.65-29.83,17a8,8,0,0,0-3.89,5.4,106.47,106.47,0,0,0,0,41.56,8,8,0,0,0,3.89,5.4l29.83,17,.12,33.63a8,8,0,0,0,2.83,6.08,111.91,111.91,0,0,0,36.72,20.67,8,8,0,0,0,6.46-.59L128,214.15,158.12,231a7.91,7.91,0,0,0,3.9,1,8.09,8.09,0,0,0,2.57-.42,112.1,112.1,0,0,0,36.68-20.73,8,8,0,0,0,2.83-6.07l.15-33.65,29.83-17a8,8,0,0,0,3.89-5.4A106.47,106.47,0,0,0,237.94,107.21ZM128,168a40,40,0,1,1,40-40A40,40,0,0,1,128,168Z"/></symbol><symbol id="phf-envelope-simple" viewBox="0 0 256 256"><path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48Zm-8,144H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z"/></symbol><symbol id="phf-phone" viewBox="0 0 256 256"><path d="M231.88,175.08A56.26,56.26,0,0,1,176,224C96.6,224,32,159.4,32,80A56.26,56.26,0,0,1,80.92,24.12a16,16,0,0,1,16.62,9.52l21.12,47.15,0,.12A16,16,0,0,1,117.39,96c-.18.27-.37.52-.57.77L96,121.45c7.49,15.22,23.41,31,38.83,38.51l24.34-20.71a8.12,8.12,0,0,1,.75-.56,16,16,0,0,1,15.17-1.4l.13.06,47.11,21.11A16,16,0,0,1,231.88,175.08Z"/></symbol><symbol id="phf-notepad" viewBox="0 0 256 256"><path d="M208,32H184V24a8,8,0,0,0-16,0v8H136V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48a8,8,0,0,0-8,8V200a32,32,0,0,0,32,32H184a32,32,0,0,0,32-32V40A8,8,0,0,0,208,32ZM120,56a8,8,0,0,1,16,0v8a8,8,0,0,1-16,0ZM80,72a8,8,0,0,1-8-8V56a8,8,0,0,1,16,0v8A8,8,0,0,1,80,72Zm80,96H96a8,8,0,0,1,0-16h64a8,8,0,0,1,0,16Zm0-32H96a8,8,0,0,1,0-16h64a8,8,0,0,1,0,16Zm24-72a8,8,0,0,1-16,0V56a8,8,0,0,1,16,0Z"/></symbol><symbol id="phf-bag" viewBox="0 0 256 256"><path d="M216,64H176a48,48,0,0,0-96,0H40A16,16,0,0,0,24,80V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V80A16,16,0,0,0,216,64ZM96,104a8,8,0,0,1-16,0V88a8,8,0,0,1,16,0Zm32-72a32,32,0,0,1,32,32H96A32,32,0,0,1,128,32Zm48,72a8,8,0,0,1-16,0V88a8,8,0,0,1,16,0Z"/></symbol></svg>
+<div id="cd"></div><div id="cr"></div>
+
+<nav>
+  <a href="index.html" class="nav-logo">Kapil Singh<span style="color:var(--lime2)">.</span></a>
+  <div class="nav-mid">Richpanel · Design System</div>
+  <a href="index.html" class="nav-cta"><svg class="ic"><use href="#ph-arrow-u-up-left"/></svg> Back to work</a>
+</nav>
+
+<div class="wrap">
+  <!-- SIDEBAR MENU -->
+  <aside>
+    <div class="side-group">
+      <div class="side-label">Foundations</div>
+      <a class="side-link" href="#color">Color</a>
+      <a class="side-link" href="#type">Type</a>
+      <a class="side-link" href="#spacing">Spacing</a>
+      <a class="side-link" href="#corners">Corners</a>
+      <a class="side-link" href="#shadows">Shadows</a>
+      <a class="side-link" href="#icons">Icons</a>
+    </div>
+    <div class="side-group">
+      <div class="side-label">Core</div>
+      <a class="side-link" href="#button">Button</a>
+      <a class="side-link" href="#field">Field</a>
+      <a class="side-link" href="#avatar">Avatar</a>
+      <a class="side-link" href="#badge">Badge</a>
+      <a class="side-link" href="#choice">Choice</a>
+      <a class="side-link" href="#tab">Tab</a>
+      <a class="side-link" href="#iconbutton">Icon Button</a>
+      <a class="side-link" href="#segmented">Segmented Control</a>
+      <a class="side-link" href="#menuitem">Menu Item</a>
+      <a class="side-link" href="#menu">Menu</a>
+      <a class="side-link" href="#toast">Toast</a>
+    </div>
+    <div class="side-group">
+      <div class="side-label">Inbox</div>
+      <a class="side-link" href="#railitem">Rail Item</a>
+      <a class="side-link" href="#conversation">Conversation</a>
+      <a class="side-link" href="#message">Message</a>
+      <a class="side-link" href="#composer">Composer</a>
+      <a class="side-link" href="#threadheader">Thread Header</a>
+      <a class="side-link" href="#rail">Rail</a>
+      <a class="side-link" href="#sidemenu">Side Menu</a>
+    </div>
+    <div class="side-group">
+      <div class="side-label">Orders &amp; customers</div>
+      <a class="side-link" href="#customerheader">Customer Header</a>
+      <a class="side-link" href="#sectionheader">Section Header</a>
+      <a class="side-link" href="#metric">Metric</a>
+      <a class="side-link" href="#ordercard">Order Card</a>
+      <a class="side-link" href="#listrow">List Row</a>
+      <a class="side-link" href="#lineitem">Line Item</a>
+      <a class="side-link" href="#windowheader">Window Header</a>
+    </div>
+    <div class="side-group">
+      <div class="side-label">Analytics &amp; settings</div>
+      <a class="side-link" href="#tablecell">Table Cell</a>
+      <a class="side-link" href="#barchart">Bar Chart</a>
+      <a class="side-link" href="#scenario">Scenario Card</a>
+      <a class="side-link" href="#messenger">Messenger Preview</a>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main>
+    <div class="intro rv">
+      <div class="eyebrow">Case Study · Design System</div>
+      <h1>The Richpanel <mark>design system</mark>.</h1>
+      <p>A governed system for a customer-support platform — one set of foundations and components that the inbox, the order views, analytics and the storefront messenger all build on. Rebuilt here, spec-faithful to the source library.</p>
+      <div class="intro-meta">
+        <span class="chip">6 foundations</span>
+        <span class="chip">29 components</span>
+        <span class="chip">Light &amp; dark ready</span>
+        <span class="chip">Phosphor icons</span>
+      </div>
+    </div>
+
+    <!-- ══════ FOUNDATIONS ══════ -->
+    <div class="group-divider rv"><span>Foundations</span><div class="ln"></div><div class="gi">01</div></div>
+
+    <!-- COLOR -->
+    <section class="sec rv" id="color">
+      <div class="sec-head"><div class="sec-kick">Foundation</div><h2>Color</h2><p>Blue leads, yellow marks what is active, green means live.</p></div>
+      <div class="rp">
+        <div class="sw-row">
+          <div class="sw-big" style="background:#004e96;color:#fff"><span class="nm">Richpanel blue</span><span class="hx">#004E96</span></div>
+          <div class="sw-big" style="background:#0a60d0;color:#fff"><span class="nm">Action blue</span><span class="hx">#0A60D0</span></div>
+          <div class="sw-big" style="background:#ffedbf;color:#0f1b2d"><span class="nm">Honey</span><span class="hx">#FFEDBF</span></div>
+          <div class="sw-big" style="background:#00856a;color:#fff"><span class="nm">Green</span><span class="hx">#00856A</span></div>
+        </div>
+
+        <div class="rp-card">
+          <div class="cgrp-t">Backgrounds <small>Light on the left, dark on the right</small></div>
+          <div class="sw-row">
+            <div class="sw-meta"><div class="sw-split"><i style="background:#f7faff"></i><i style="background:#191919"></i></div><div class="nm">bg/canvas</div><div class="role">Page</div><div class="hx"><span>#F7FAFF</span><span>#191919</span></div></div>
+            <div class="sw-meta"><div class="sw-split"><i style="background:#ffffff"></i><i style="background:#212121"></i></div><div class="nm">bg/surface</div><div class="role">Cards and panels</div><div class="hx"><span>#FFFFFF</span><span>#212121</span></div></div>
+            <div class="sw-meta"><div class="sw-split"><i style="background:#ffffff"></i><i style="background:#191919"></i></div><div class="nm">bg/work</div><div class="role">Open chat</div><div class="hx"><span>#FFFFFF</span><span>#191919</span></div></div>
+            <div class="sw-meta"><div class="sw-split"><i style="background:#edf4fd"></i><i style="background:#303030"></i></div><div class="nm">bg/muted</div><div class="role">Customer messages</div><div class="hx"><span>#EDF4FD</span><span>#303030</span></div></div>
+          </div>
+          <div class="sw-row" style="margin-bottom:0">
+            <div class="sw-meta"><div class="sw-split"><i style="background:#004e96"></i><i style="background:#212121"></i></div><div class="nm">bg/brand</div><div class="role">Left bar, customer header</div><div class="hx"><span>#004E96</span><span>#212121</span></div></div>
+            <div class="sw-meta"><div class="sw-split"><i style="background:#d6e8ff"></i><i style="background:#424242"></i></div><div class="nm">bg/brand-soft</div><div class="role">Selected item</div><div class="hx"><span>#D6E8FF</span><span>#424242</span></div></div>
+            <div class="sw-meta"><div class="sw-split"><i style="background:#2a6cc0"></i><i style="background:#2b2b2b"></i></div><div class="nm">bg/on-brand</div><div class="role">Buttons on the left bar</div><div class="hx"><span>#FFFFFF 12%</span><span>#FFFFFF 12%</span></div></div>
+            <div class="sw-meta"><div class="sw-split"><i style="background:#7a899c"></i><i style="background:#000"></i></div><div class="nm">bg/overlay</div><div class="role">Behind windows</div><div class="hx"><span>#0B1A2E 55%</span><span>#000 72%</span></div></div>
+          </div>
+        </div>
+
+        <div class="rp-card">
+          <div class="cgrp-t">Action and highlight</div>
+          <div class="sw-row" style="margin-bottom:0">
+            <div class="sw-meta"><div class="sw-split"><i style="background:#0a60d0"></i><i style="background:#1d72de"></i></div><div class="nm">action/primary</div><div class="role">Main button</div><div class="hx"><span>#0A60D0</span><span>#1D72DE</span></div></div>
+            <div class="sw-meta"><div class="sw-split"><i style="background:#004e96"></i><i style="background:#0a60d0"></i></div><div class="nm">action/primary-hover</div><div class="role">Main button, hover</div><div class="hx"><span>#004E96</span><span>#0A60D0</span></div></div>
+            <div class="sw-meta"><div class="sw-split"><i style="background:#fffbf1"></i><i style="background:#2e2718"></i></div><div class="nm">bg/highlight</div><div class="role">Selected conversation</div><div class="hx"><span>#FFFBF1</span><span>#2E2718</span></div></div>
+            <div class="sw-meta"><div class="sw-split"><i style="background:#ffedbf"></i><i style="background:#44320d"></i></div><div class="nm">bg/highlight-strong</div><div class="role">Your replies</div><div class="hx"><span>#FFEDBF</span><span>#44320D</span></div></div>
+          </div>
+        </div>
+
+        <div class="rp-card">
+          <div class="cgrp-t">Text</div>
+          <div class="sw-row" style="grid-template-columns:repeat(5,1fr);margin-bottom:0">
+            <div class="sw-meta"><div class="aa-tile"><i style="background:#fff;color:#0f1b2d">Aa</i><i style="background:#191919;color:#efefef">Aa</i></div><div class="nm">text/primary</div><div class="role">Titles, messages</div><div class="hx"><span>#0F1B2D</span><span>#EFEFEF</span></div></div>
+            <div class="sw-meta"><div class="aa-tile"><i style="background:#fff;color:#546783">Aa</i><i style="background:#191919;color:#a8a8a8">Aa</i></div><div class="nm">text/secondary</div><div class="role">Labels, times</div><div class="hx"><span>#546783</span><span>#A8A8A8</span></div></div>
+            <div class="sw-meta"><div class="aa-tile"><i style="background:#fff;color:#8fa3bf">Aa</i><i style="background:#191919;color:#707070">Aa</i></div><div class="nm">text/disabled</div><div class="role">Unavailable</div><div class="hx"><span>#8FA3BF</span><span>#707070</span></div></div>
+            <div class="sw-meta"><div class="aa-tile"><i style="background:#fff;color:#0a60d0">Aa</i><i style="background:#191919;color:#86bbf6">Aa</i></div><div class="nm">text/link</div><div class="role">Links</div><div class="hx"><span>#0A60D0</span><span>#86BBF6</span></div></div>
+            <div class="sw-meta"><div class="aa-tile"><i style="background:#0a60d0;color:#fff">Aa</i><i style="background:#1d72de;color:#fff">Aa</i></div><div class="nm">text/on-brand</div><div class="role">On blue</div><div class="hx"><span>#FFFFFF</span><span>#FFFFFF</span></div></div>
+          </div>
+        </div>
+
+        <div class="rp-card">
+          <div class="cgrp-t">Status <small>Text, then background</small></div>
+          <div class="sw-row" style="margin-bottom:0">
+            <div class="sw-meta"><div class="status-tile"><i style="background:#cbf7e6"><span class="rp-badge su"><span class="dot"></span>Delivered</span></i><i style="background:#0a3a32"><span class="rp-badge" style="background:#9de3cd;color:#0a3a32"><span class="dot"></span>Delivered</span></i></div><div class="nm">status/success</div><div class="hx"><span>#00684F · #CBF7E6</span></div></div>
+            <div class="sw-meta"><div class="status-tile"><i style="background:#ffedbf"><span class="rp-badge wa"><span class="dot"></span>Processing</span></i><i style="background:#44320d"><span class="rp-badge" style="background:#ffedbf;color:#44320d"><span class="dot"></span>Processing</span></i></div><div class="nm">status/warning</div><div class="hx"><span>#7A4F00 · #FFEDBF</span></div></div>
+            <div class="sw-meta"><div class="status-tile"><i style="background:#ffe6cf"><span class="rp-badge rf"><span class="dot"></span>Refunded</span></i><i style="background:#4a290e"><span class="rp-badge" style="background:#ffd0a8;color:#4a290e"><span class="dot"></span>Refunded</span></i></div><div class="nm">status/refund</div><div class="hx"><span>#8A3F00 · #FFE6CF</span></div></div>
+            <div class="sw-meta"><div class="status-tile"><i style="background:#fee4e2"><span class="rp-badge da"><span class="dot"></span>Cancelled</span></i><i style="background:#4f1714"><span class="rp-badge" style="background:#fcc9c5;color:#4f1714"><span class="dot"></span>Cancelled</span></i></div><div class="nm">status/danger</div><div class="hx"><span>#B42318 · #FEE4E2</span></div></div>
+          </div>
+        </div>
+
+        <div class="grid2">
+          <div class="rp-card">
+            <div class="cgrp-t">Lines and shadow</div>
+            <div class="sw-row" style="grid-template-columns:1fr 1fr;margin-bottom:0">
+              <div class="sw-meta"><div class="sw-split"><i style="background:#fff;display:flex;align-items:center;justify-content:center"><span style="width:40px;height:30px;border:1.5px solid #dce6f3;border-radius:8px;display:block"></span></i><i style="background:#191919;display:flex;align-items:center;justify-content:center"><span style="width:40px;height:30px;border:1.5px solid #3a3a3a;border-radius:8px;display:block"></span></i></div><div class="nm">border/default</div><div class="role">Cards, dividers</div><div class="hx"><span>#DCE6F3</span><span>#3A3A3A</span></div></div>
+              <div class="sw-meta"><div class="sw-split"><i style="background:#fff;display:flex;align-items:center;justify-content:center"><span style="width:40px;height:30px;border:1.5px solid #bccce1;border-radius:8px;display:block"></span></i><i style="background:#191919;display:flex;align-items:center;justify-content:center"><span style="width:40px;height:30px;border:1.5px solid #545454;border-radius:8px;display:block"></span></i></div><div class="nm">border/strong</div><div class="role">Fields, windows</div><div class="hx"><span>#BCCCE1</span><span>#545454</span></div></div>
+            </div>
+          </div>
+          <div class="rp-card">
+            <div class="cgrp-t">Charts</div>
+            <div class="sw-row" style="grid-template-columns:repeat(3,1fr);margin-bottom:0">
+              <div class="sw-meta"><div style="height:70px;border-radius:10px;background:#e56b1f"></div><div class="nm">accent/orange</div><div class="role">Created</div><div class="hx"><span>#E56B1F</span></div></div>
+              <div class="sw-meta"><div style="height:70px;border-radius:10px;background:#3b94ff"></div><div class="nm">accent/blue</div><div class="role">Replied</div><div class="hx"><span>#3B94FF</span></div></div>
+              <div class="sw-meta"><div style="height:70px;border-radius:10px;background:#00856a"></div><div class="nm">accent/green</div><div class="role">Closed</div><div class="hx"><span>#00856A</span></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TYPE -->
+    <section class="sec rv" id="type">
+      <div class="sec-head"><div class="sec-kick">Foundation</div><h2>Type</h2><p>Google Sans Flex. Six styles, from big numbers to small notes.</p></div>
+      <div class="rp type-wrap">
+        <div class="type-aa">
+          <div class="big">Aa</div>
+          <div>
+            <div class="fname">Google Sans Flex</div>
+            <div class="set">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789 $ % # @ &amp; ?</div>
+          </div>
+        </div>
+        <div class="type-rows">
+          <div class="type-row"><div class="meta"><div class="t">Title</div><div class="s">24/32 SemiBold</div></div><div style="font-size:24px;line-height:32px;font-weight:600">$23,973</div></div>
+          <div class="type-row"><div class="meta"><div class="t">Heading</div><div class="s">18/24 SemiBold</div></div><div style="font-size:18px;line-height:24px;font-weight:600">I want to exchange items</div></div>
+          <div class="type-row"><div class="meta"><div class="t">Body</div><div class="s">14/20 Regular</div></div><div style="font-size:14px;line-height:20px;font-weight:400">Hey Jacob, I have generated a return label for you</div></div>
+          <div class="type-row"><div class="meta"><div class="t">Body strong</div><div class="s">14/20 SemiBold</div></div><div style="font-size:14px;line-height:20px;font-weight:600">Start conversation</div></div>
+          <div class="type-row"><div class="meta"><div class="t">Caption</div><div class="s">12/16 Medium</div></div><div style="font-size:12px;line-height:16px;font-weight:500">Mumbai, Maharashtra, 4 mins ago</div></div>
+          <div class="type-row"><div class="meta"><div class="t">Small</div><div class="s">12/16 Regular</div></div><div style="font-size:12px;line-height:16px;font-weight:400">Where is my order?</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SPACING -->
+    <section class="sec rv" id="spacing">
+      <div class="sec-head"><div class="sec-kick">Foundation</div><h2>Spacing</h2><p>Six steps, all multiples of four.</p></div>
+      <div class="rp space-wrap">
+        <div class="space-card">
+          <div class="space-unit"><div class="bx" style="width:4px;height:4px"></div><div class="lb">4</div></div>
+          <div class="space-unit"><div class="bx" style="width:8px;height:8px"></div><div class="lb">8</div></div>
+          <div class="space-unit"><div class="bx" style="width:12px;height:12px"></div><div class="lb">12</div></div>
+          <div class="space-unit"><div class="bx" style="width:16px;height:16px"></div><div class="lb">16</div></div>
+          <div class="space-unit"><div class="bx" style="width:24px;height:24px"></div><div class="lb">24</div></div>
+          <div class="space-unit"><div class="bx" style="width:32px;height:32px"></div><div class="lb">32</div></div>
+        </div>
+        <div class="space-demo">
+          <div class="sd-card">
+            <span class="ann" style="top:4px;left:50%;transform:translateX(-50%)">16</span>
+            <div class="sd-head"><b>Order #2652</b><span class="rp-badge su"><span class="dot"></span>Delivered</span></div>
+            <div class="sd-body"><div><div class="k">Amount</div><div class="v">$3,240</div></div><div><div class="k">Quantity</div><div class="v">4 items</div></div></div>
+            <div class="sd-foot">Dec 02, 3:00 PM</div>
+            <span class="ann" style="top:92px;left:4px">16</span><span class="ann" style="top:92px;right:4px">16</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CORNERS -->
+    <section class="sec rv" id="corners">
+      <div class="sec-head"><div class="sec-kick">Foundation</div><h2>Corners</h2><p>Three sizes, so everything feels like one family.</p></div>
+      <div class="rp corners">
+        <div class="corner-card">
+          <div class="corner-top"><div class="curve" style="border-radius:8px 0 0 0"></div><div class="n">8</div></div>
+          <div class="corner-mid"><div class="rp-row"><span class="rp-btn pri">Send</span><span class="rp-btn sec">Refund</span></div></div>
+          <div class="corner-foot"><div class="t">radius/md</div><div class="r">Buttons, fields</div></div>
+        </div>
+        <div class="corner-card">
+          <div class="corner-top"><div class="curve" style="border-radius:14px 0 0 0"></div><div class="n">14</div></div>
+          <div class="corner-mid"><div class="rp-metric"><div class="k">Lifetime value</div><div class="v">$23,973</div><div class="d up"><svg class="ic"><use href="#ph-arrow-up-right"/></svg>30% <i>vs 6,570</i></div></div></div>
+          <div class="corner-foot"><div class="t">radius/lg</div><div class="r">Cards, windows</div></div>
+        </div>
+        <div class="corner-card">
+          <div class="corner-top"><div class="curve" style="border-radius:40px 0 0 0"></div><div class="n" style="font-size:36px">Full</div></div>
+          <div class="corner-mid"><div class="rp-row"><span class="rp-badge su"><span class="dot"></span>Delivered</span><span class="rp-av blue">JS</span><span class="rp-av mint">JS</span><span class="rp-av photo">JS</span></div></div>
+          <div class="corner-foot"><div class="t">radius/full</div><div class="r">Badges, avatars</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHADOWS -->
+    <section class="sec rv" id="shadows">
+      <div class="sec-head"><div class="sec-kick">Foundation</div><h2>Shadows</h2><p>Cards rest, windows float, focus glows.</p></div>
+      <div class="rp shadows">
+        <div class="shadow-card">
+          <div class="shadow-half lt"><div class="rp-metric" style="box-shadow:var(--rp-raised)"><div class="k">Lifetime value</div><div class="v">$23,973</div><div class="d up"><svg class="ic"><use href="#ph-arrow-up-right"/></svg>30% <i>vs 6,570</i></div></div></div>
+          <div class="shadow-half dk"><div class="rp-metric" style="background:#2b2b2b;border-color:#3a3a3a;box-shadow:0 10px 30px rgba(0,0,0,.5)"><div class="k" style="color:#a8a8a8">Lifetime value</div><div class="v" style="color:#efefef">$23,973</div><div class="d up"><svg class="ic"><use href="#ph-arrow-up-right"/></svg>30% <i style="color:#a8a8a8">vs 6,570</i></div></div></div>
+          <div class="shadow-foot"><div class="t">Raised</div><div class="r">Cards, reply box</div></div>
+        </div>
+        <div class="shadow-card">
+          <div class="shadow-half lt"><div class="rp-menu" style="box-shadow:var(--rp-float);width:170px"><div class="it on">Refund</div><div class="it">Exchange</div><div class="it">Shipping</div><div class="it dan">Remove tag</div></div></div>
+          <div class="shadow-half dk"><div class="rp-menu" style="background:#2b2b2b;border-color:#3a3a3a;box-shadow:0 16px 40px rgba(0,0,0,.6);width:170px"><div class="it on" style="background:#143050;color:#86bbf6">Refund</div><div class="it" style="color:#efefef">Exchange</div><div class="it" style="color:#efefef">Shipping</div><div class="it dan">Remove tag</div></div></div>
+          <div class="shadow-foot"><div class="t">Floating</div><div class="r">Windows, menus, toasts</div></div>
+        </div>
+        <div class="shadow-card">
+          <div class="shadow-half lt"><span class="rp-btn pri foc">Send</span></div>
+          <div class="shadow-half dk"><span class="rp-btn pri" style="box-shadow:0 0 0 2px #191919,0 0 0 4px #1d72de">Send</span></div>
+          <div class="shadow-foot"><div class="t">Focus ring</div><div class="r">Keyboard focus</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ICONS -->
+    <section class="sec rv" id="icons">
+      <div class="sec-head"><div class="sec-kick">Foundation</div><h2>Icons</h2><p>Phosphor. Outline at rest, filled when active.</p></div>
+      <div class="rp">
+        <div class="icon-heroes">
+          <div class="icon-hero"><div class="tile rest"><svg class="ic"><use href="#ph-headset"/></svg></div><div class="cap">At rest</div></div>
+          <div class="icon-hero"><div class="tile act"><svg class="ic"><use href="#phf-headset"/></svg></div><div class="cap">Active</div></div>
+        </div>
+        <div class="rp-card">
+          <div class="icon-sub">Outline</div>
+          <div class="icon-grid">
+            <div class="icon-cell"><svg class="ic"><use href="#ph-user"/></svg><span class="nm">user</span></div>
+            <div class="icon-cell"><svg class="ic"><use href="#ph-headset"/></svg><span class="nm">headset</span></div>
+            <div class="icon-cell"><svg class="ic"><use href="#ph-chart-bar"/></svg><span class="nm">chart bar</span></div>
+            <div class="icon-cell"><svg class="ic"><use href="#ph-database"/></svg><span class="nm">database</span></div>
+            <div class="icon-cell"><svg class="ic"><use href="#ph-gear-six"/></svg><span class="nm">gear six</span></div>
+            <div class="icon-cell"><svg class="ic"><use href="#ph-chat-teardrop-text"/></svg><span class="nm">chat teardrop</span></div>
+            <div class="icon-cell"><svg class="ic"><use href="#ph-bag"/></svg><span class="nm">bag</span></div>
+            <div class="icon-cell"><svg class="ic"><use href="#ph-magnifying-glass"/></svg><span class="nm">search</span></div>
+            <div class="icon-cell"><svg class="ic"><use href="#ph-caret-down"/></svg><span class="nm">caret down</span></div>
+            <div class="icon-cell"><svg class="ic"><use href="#ph-caret-up"/></svg><span class="nm">caret up</span></div>
+            <div class="icon-cell"><svg class="ic"><use href="#ph-caret-left"/></svg><span class="nm">caret left</span></div>
+            <div class="icon-cell"><svg class="ic"><use href="#ph-caret-right"/></svg><span class="nm">caret right</span></div>
+            <div class="icon-cell"><svg class="ic"><use href="#ph-caret-up-down"/></svg><span class="nm">caret up down</span></div>
+            <div class="icon-cell"><svg class="ic"><use href="#ph-tag"/></svg><span class="nm">tag</span></div>
+            <div class="icon-cell"><svg class="ic"><use href="#ph-pencil-simple"/></svg><span class="nm">pencil</span></div>
+            <div class="icon-cell"><svg class="ic"><use href="#ph-lock-simple"/></svg><span class="nm">lock</span></div>
+            <div class="icon-cell"><svg class="ic"><use href="#ph-map-pin"/></svg><span class="nm">map pin</span></div>
+            <div class="icon-cell"><svg class="ic"><use href="#ph-clock"/></svg><span class="nm">clock</span></div>
+            <div class="icon-cell"><svg class="ic"><use href="#ph-x"/></svg><span class="nm">x</span></div>
+            <div class="icon-cell"><svg class="ic"><use href="#ph-plus"/></svg><span class="nm">plus</span></div>
+            <div class="icon-cell"><svg class="ic"><use href="#ph-check"/></svg><span class="nm">check</span></div>
+            <div class="icon-cell"><svg class="ic"><use href="#ph-download-simple"/></svg><span class="nm">download</span></div>
+            <div class="icon-cell"><svg class="ic"><use href="#ph-dots-six-vertical"/></svg><span class="nm">dots six</span></div>
+            <div class="icon-cell"><svg class="ic"><use href="#ph-house"/></svg><span class="nm">house</span></div>
+            <div class="icon-cell"><svg class="ic"><use href="#ph-arrow-up-right"/></svg><span class="nm">arrow up right</span></div>
+            <div class="icon-cell"><svg class="ic"><use href="#ph-arrow-down-right"/></svg><span class="nm">arrow down right</span></div>
+            <div class="icon-cell"><svg class="ic"><use href="#ph-lightning"/></svg><span class="nm">lightning</span></div>
+            <div class="icon-cell"><svg class="ic"><use href="#ph-hash"/></svg><span class="nm">hash</span></div>
+            <div class="icon-cell"><svg class="ic"><use href="#ph-percent"/></svg><span class="nm">percent</span></div>
+            <div class="icon-cell"><svg class="ic"><use href="#ph-smiley"/></svg><span class="nm">smiley</span></div>
+            <div class="icon-cell"><svg class="ic"><use href="#ph-paperclip"/></svg><span class="nm">paperclip</span></div>
+            <div class="icon-cell"><svg class="ic"><use href="#ph-user-circle"/></svg><span class="nm">user circle</span></div>
+            <div class="icon-cell"><svg class="ic"><use href="#ph-check-circle"/></svg><span class="nm">check circle</span></div>
+            <div class="icon-cell"><svg class="ic"><use href="#ph-trash"/></svg><span class="nm">trash</span></div>
+            <div class="icon-cell"><svg class="ic"><use href="#ph-squares-four"/></svg><span class="nm">squares four</span></div>
+            <div class="icon-cell"><svg class="ic"><use href="#ph-faders-horizontal"/></svg><span class="nm">faders</span></div>
+            <div class="icon-cell"><svg class="ic"><use href="#ph-arrow-u-up-left"/></svg><span class="nm">arrow u left</span></div>
+            <div class="icon-cell"><svg class="ic"><use href="#ph-copy"/></svg><span class="nm">copy</span></div>
+            <div class="icon-cell"><svg class="ic"><use href="#ph-arrow-square-out"/></svg><span class="nm">arrow sq out</span></div>
+            <div class="icon-cell"><svg class="ic"><use href="#ph-package"/></svg><span class="nm">package</span></div>
+            <div class="icon-cell"><svg class="ic"><use href="#ph-question"/></svg><span class="nm">question</span></div>
+          </div>
+          <div class="icon-sub">Filled</div>
+          <div class="icon-grid">
+            <div class="icon-cell"><svg class="ic"><use href="#phf-squares-four"/></svg><span class="nm">squares four</span></div>
+            <div class="icon-cell"><svg class="ic"><use href="#phf-chat-teardrop-text"/></svg><span class="nm">chat teardrop</span></div>
+            <div class="icon-cell"><svg class="ic"><use href="#phf-check-circle"/></svg><span class="nm">check circle</span></div>
+            <div class="icon-cell"><svg class="ic"><use href="#phf-warning-circle"/></svg><span class="nm">warning circle</span></div>
+            <div class="icon-cell"><svg class="ic"><use href="#phf-lightning"/></svg><span class="nm">lightning</span></div>
+            <div class="icon-cell"><svg class="ic"><use href="#phf-headset"/></svg><span class="nm">headset</span></div>
+            <div class="icon-cell"><svg class="ic"><use href="#phf-gear-six"/></svg><span class="nm">gear six</span></div>
+            <div class="icon-cell"><svg class="ic"><use href="#phf-envelope-simple"/></svg><span class="nm">envelope</span></div>
+            <div class="icon-cell"><svg class="ic"><use href="#phf-phone"/></svg><span class="nm">phone</span></div>
+            <div class="icon-cell"><svg class="ic"><use href="#phf-notepad"/></svg><span class="nm">notepad</span></div>
+            <div class="icon-cell"><svg class="ic"><use href="#phf-bag"/></svg><span class="nm">bag</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════ COMPONENTS: CORE ══════ -->
+    <div class="group-divider rv"><span>Core</span><div class="ln"></div><div class="gi">02</div></div>
+    <p class="rv" style="font-family:var(--ff-d);color:var(--muted2);font-size:.95rem;font-weight:500;margin:-.2rem 0 1.5rem;max-width:560px">The shared parts, used on every screen.</p>
+
+    <!-- BUTTON -->
+    <section class="sec rv" id="button">
+      <div class="sec-head"><div class="sec-kick">Core</div><h2>Button</h2><p>One Primary per area. Link for text actions. Danger is outlined, so it never competes with Primary.</p></div>
+      <div class="rp rp-card">
+        <div class="rp-card-h"><h3>Primary</h3><p>The main action. Only one per area.</p></div>
+        <div class="btn-states">
+          <div class="btn-col"><span class="rp-btn pri">Button</span><span class="k">Default</span></div>
+          <div class="btn-col"><span class="rp-btn pri hov">Button</span><span class="k">Hover</span></div>
+          <div class="btn-col"><span class="rp-btn pri foc">Button</span><span class="k">Focus</span></div>
+          <div class="btn-col"><span class="rp-btn pri dis">Button</span><span class="k">Disabled</span></div>
+        </div>
+      </div>
+      <div class="rp grid2">
+        <div class="rp-card">
+          <div class="rp-card-h"><h3>Secondary</h3><p>Supporting actions.</p></div>
+          <div class="btn-states">
+            <div class="btn-col"><span class="rp-btn sec">Button</span><span class="k">Default</span></div>
+            <div class="btn-col"><span class="rp-btn sec hov">Button</span><span class="k">Hover</span></div>
+            <div class="btn-col"><span class="rp-btn sec foc">Button</span><span class="k">Focus</span></div>
+            <div class="btn-col"><span class="rp-btn sec dis">Button</span><span class="k">Disabled</span></div>
+          </div>
+        </div>
+        <div class="rp-card">
+          <div class="rp-card-h"><h3>Danger</h3><p>Outlined, so it never competes with Primary.</p></div>
+          <div class="btn-states">
+            <div class="btn-col"><span class="rp-btn dan">Button</span><span class="k">Default</span></div>
+            <div class="btn-col"><span class="rp-btn dan hov">Button</span><span class="k">Hover</span></div>
+            <div class="btn-col"><span class="rp-btn dan foc">Button</span><span class="k">Focus</span></div>
+            <div class="btn-col"><span class="rp-btn dan dis">Button</span><span class="k">Disabled</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="rp rp-card">
+        <div class="rp-card-h"><h3>Link</h3><p>For text actions inside content.</p></div>
+        <div class="btn-states">
+          <div class="btn-col"><span class="rp-btn lnk">Button</span><span class="k">Default</span></div>
+          <div class="btn-col"><span class="rp-btn lnk hov">Button</span><span class="k">Hover</span></div>
+          <div class="btn-col"><span class="rp-btn lnk foc">Button</span><span class="k">Focus</span></div>
+          <div class="btn-col"><span class="rp-btn lnk dis">Button</span><span class="k">Disabled</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FIELD -->
+    <section class="sec rv" id="field">
+      <div class="sec-head"><div class="sec-kick">Core</div><h2>Field</h2><p>Text, search, dropdown and note box are one component. Turn the icon on for search.</p></div>
+      <div class="rp rp-card">
+        <div class="rp-card-h"><h3>Text field</h3><p>Default, hover, focus, error, disabled.</p></div>
+        <div class="field-grid">
+          <div class="rp-field"><label>Label</label><div class="rp-input ph">Placeholder</div></div>
+          <div class="rp-field"><label>Label</label><div class="rp-input">Placeholder</div></div>
+          <div class="rp-field"><label>Label</label><div class="rp-input foc">Placeholder</div></div>
+          <div class="rp-field"><label>Label</label><div class="rp-input err">Placeholder</div></div>
+          <div class="rp-field"><label>Label</label><div class="rp-input dis">Placeholder</div></div>
+        </div>
+      </div>
+      <div class="rp rp-card">
+        <div class="rp-card-h"><h3>Dropdown</h3><p>Same frame, with a caret.</p></div>
+        <div class="field-grid">
+          <div class="rp-field"><label>Label</label><div class="rp-input ph">Placeholder<svg class="ic"><use href="#ph-caret-down"/></svg></div></div>
+          <div class="rp-field"><label>Label</label><div class="rp-input">Placeholder<svg class="ic"><use href="#ph-caret-down"/></svg></div></div>
+          <div class="rp-field"><label>Label</label><div class="rp-input foc">Placeholder<svg class="ic"><use href="#ph-caret-up"/></svg></div></div>
+          <div class="rp-field"><label>Label</label><div class="rp-input">Placeholder<svg class="ic"><use href="#ph-caret-down"/></svg></div></div>
+          <div class="rp-field"><label>Label</label><div class="rp-input dis">Placeholder<svg class="ic"><use href="#ph-caret-down"/></svg></div></div>
+        </div>
+      </div>
+      <div class="rp rp-card">
+        <div class="rp-card-h"><h3>Note box</h3><p>The multi-line version.</p></div>
+        <div class="field-grid">
+          <div class="rp-field"><label>Label</label><div class="rp-input ta ph">Placeholder</div></div>
+          <div class="rp-field"><label>Label</label><div class="rp-input ta ph">Placeholder</div></div>
+          <div class="rp-field"><label>Label</label><div class="rp-input ta foc ph">Placeholder</div></div>
+          <div class="rp-field"><label>Label</label><div class="rp-input ta err ph">Placeholder</div></div>
+          <div class="rp-field"><label>Label</label><div class="rp-input ta dis">Placeholder</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AVATAR + BADGE + CHOICE -->
+    <section class="sec rv" id="avatar">
+      <div class="sec-head"><div class="sec-kick">Core</div><h2>Avatar</h2><p>Customers get initials in one of four status tones, agents get a photo.</p></div>
+      <div class="rp rp-card">
+        <div class="rp-row" style="gap:16px">
+          <span class="rp-av green">JS</span>
+          <span class="rp-av blue">JS</span>
+          <span class="rp-av honey">JS</span>
+          <span class="rp-av mint">JS</span>
+          <span class="rp-av photo" style="font-size:13px">KP</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec rv" id="badge">
+      <div class="sec-head"><div class="sec-kick">Core</div><h2>Badge</h2><p>Status, count and tag in one. Hide the dot for counts, show the cross for tags.</p></div>
+      <div class="rp rp-card">
+        <div class="rp-card-h"><h3>Status</h3><p>Color and label come straight from the status tokens.</p></div>
+        <div class="rp-row">
+          <span class="rp-badge su"><span class="dot"></span>Delivered</span>
+          <span class="rp-badge wa"><span class="dot"></span>Processing</span>
+          <span class="rp-badge rf"><span class="dot"></span>Refund</span>
+          <span class="rp-badge da"><span class="dot"></span>Cancelled</span>
+          <span class="rp-badge bl"><span class="dot"></span>Shipped</span>
+          <span class="rp-badge nt"><span class="dot"></span>Draft</span>
+        </div>
+        <div class="rp-row" style="margin-top:18px">
+          <span class="specimen-tag" style="margin:0 6px 0 0">Count</span><span class="rp-count">4</span>
+          <span class="specimen-tag" style="margin:0 6px 0 18px">Tag</span><span class="rp-tag">Full name <svg class="ic"><use href="#ph-x"/></svg></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec rv" id="choice">
+      <div class="sec-head"><div class="sec-kick">Core</div><h2>Choice</h2><p>Checkbox, radio and toggle.</p></div>
+      <div class="rp rp-card">
+        <div class="choice-grid">
+          <div class="rp-choice"><span class="rp-check"></span>Email ID</div>
+          <div class="rp-choice"><span class="rp-check on"><svg class="ic"><use href="#ph-check"/></svg></span>Email ID</div>
+          <div class="rp-choice"><span class="rp-radio"></span>Email ID</div>
+          <div class="rp-choice"><span class="rp-radio on"></span>Email ID</div>
+          <div class="rp-choice"><span class="rp-toggle"></span>Email ID</div>
+          <div class="rp-choice"><span class="rp-toggle on"></span>Email ID</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB + ICON BUTTON + SEGMENTED -->
+    <section class="sec rv" id="tab">
+      <div class="sec-head"><div class="sec-kick">Core</div><h2>Tab</h2><p>Underline for queues and the composer, segment inside a Segmented Control, page for order pages.</p></div>
+      <div class="rp rp-card">
+        <div class="rp-row" style="gap:40px;align-items:flex-end">
+          <div class="rp-tabs" style="border:none"><span class="rp-tab">Chats</span><span class="rp-tab on">Chats</span><span class="rp-tab">Chats</span></div>
+          <div class="rp-row"><span class="rp-seg-chip out">1</span><span class="rp-seg-chip fill">1</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec rv" id="iconbutton">
+      <div class="sec-head"><div class="sec-kick">Core</div><h2>Icon Button</h2><p>Plain for toolbars. On brand for the blue panels.</p></div>
+      <div class="rp rp-card">
+        <div class="rp-row" style="gap:20px">
+          <div class="rp-row"><span class="rp-ib plain"><svg class="ic"><use href="#ph-pencil-simple"/></svg></span><span class="rp-ib plain hov"><svg class="ic"><use href="#ph-pencil-simple"/></svg></span></div>
+          <div class="ib-blue"><span class="rp-ib brand on"><svg class="ic"><use href="#ph-pencil-simple"/></svg></span><span class="rp-ib brand"><svg class="ic"><use href="#ph-pencil-simple"/></svg></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec rv" id="segmented">
+      <div class="sec-head"><div class="sec-kick">Core</div><h2>Segmented Control</h2><p>Percent or number, agents or tags.</p></div>
+      <div class="rp rp-card">
+        <div class="rp-seg"><b class="on">%</b><b>123</b></div>
+      </div>
+    </section>
+
+    <!-- MENU ITEM + MENU + TOAST -->
+    <section class="sec rv" id="menuitem">
+      <div class="sec-head"><div class="sec-kick">Core</div><h2>Menu Item</h2><p>Dropdown rows and side menu entries.</p></div>
+      <div class="rp rp-card">
+        <div class="rp-row" style="gap:10px">
+          <span class="rp-mi">Menu item</span>
+          <span class="rp-mi hov">Menu item</span>
+          <span class="rp-mi on">Menu item</span>
+          <span class="rp-mi dan">Menu item</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec rv" id="menu">
+      <div class="sec-head"><div class="sec-kick">Core</div><h2>Menu</h2><p>Opens under a Field or an icon button.</p></div>
+      <div class="rp rp-card">
+        <div class="rp-menu"><div class="it on">Refund</div><div class="it">Exchange</div><div class="it">Shipping</div><div class="it dan">Remove tag</div></div>
+      </div>
+    </section>
+
+    <section class="sec rv" id="toast">
+      <div class="sec-head"><div class="sec-kick">Core</div><h2>Toast</h2><p>Confirms an action and offers a way back.</p></div>
+      <div class="rp rp-card">
+        <div class="rp-row col" style="gap:14px">
+          <div class="rp-toast"><svg class="ic lead" style="color:var(--rp-su-t)"><use href="#phf-check-circle"/></svg><span class="msg">Refund started</span><span class="act">Undo</span></div>
+          <div class="rp-toast err"><svg class="ic lead" style="color:var(--rp-da-t)"><use href="#phf-warning-circle"/></svg><span class="msg">Refund could not be started</span><span class="act">Try again</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════ COMPONENTS: INBOX ══════ -->
+    <div class="group-divider rv"><span>Inbox</span><div class="ln"></div><div class="gi">03</div></div>
+    <p class="rv" style="font-family:var(--ff-d);color:var(--muted2);font-size:.95rem;font-weight:500;margin:-.2rem 0 1.5rem;max-width:560px">Conversations, replies and navigation.</p>
+
+    <section class="sec rv" id="railitem">
+      <div class="sec-head"><div class="sec-kick">Inbox</div><h2>Rail Item</h2><p>The active area gets the yellow tile and a filled icon.</p></div>
+      <div class="rp rp-card">
+        <div class="rp-railstrip">
+          <span class="rp-railitem"><svg class="ic"><use href="#ph-headset"/></svg></span>
+          <span class="rp-railitem hov"><svg class="ic"><use href="#ph-headset"/></svg></span>
+          <span class="rp-railitem on"><svg class="ic"><use href="#phf-headset"/></svg></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec rv" id="conversation">
+      <div class="sec-head"><div class="sec-kick">Inbox</div><h2>Conversation</h2><p>One row in the inbox list. Selected is pale yellow.</p></div>
+      <div class="rp rp-card" style="max-width:460px">
+        <div class="rp-conv">
+          <span class="rp-av blue">JS</span>
+          <div class="body"><div class="top"><span class="nm">Jacob Smith <svg class="ic vf"><use href="#phf-check-circle"/></svg></span><span class="tm">Now</span></div><div class="role">Customer</div><div class="pv">Katherine: Hey Jacob, I have generated a return label for you</div></div>
+        </div>
+        <div class="rp-conv sel">
+          <span class="rp-av blue">JS</span>
+          <div class="body"><div class="top"><span class="nm">Jacob Smith <svg class="ic vf"><use href="#phf-check-circle"/></svg></span><span class="tm">Now</span></div><div class="role">Customer</div><div class="pv">Katherine: Hey Jacob, I have generated a return label for you</div></div>
+        </div>
+        <div class="rp-conv hl">
+          <span class="rp-av honey">JS</span>
+          <div class="body"><div class="top"><span class="nm">Jacob Smith <svg class="ic vf"><use href="#phf-check-circle"/></svg></span><span class="tm">Now</span></div><div class="role">Customer</div><div class="pv">Katherine: Hey Jacob, I have generated a return label for you</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec rv" id="message">
+      <div class="sec-head"><div class="sec-kick">Inbox</div><h2>Message</h2><p>Customer on the left in gray, your team on the right in yellow. Notes and automatic actions share the yellow.</p></div>
+      <div class="rp rp-card">
+        <div class="msg-stage">
+          <div class="rp-msg left"><div class="rp-bub cust">I want to return the following products</div><div class="rp-time">2 mins ago</div></div>
+          <div class="rp-msg right"><div><div class="rp-bub team"><b style="font-weight:600;display:block;margin-bottom:2px">Katherine</b>I want to return the following products</div><div class="rp-time" style="text-align:right">2 mins ago</div></div><span class="rp-av photo" style="font-size:12px">K</span></div>
+          <div class="rp-msg left"><div class="rp-bub note"><div class="nh"><svg class="ic"><use href="#ph-lock-simple"/></svg>Katherine</div>Second return this month, check the size guide</div><div class="rp-time">2 mins ago</div></div>
+          <div class="rp-msg left"><span class="rp-action-pill"><svg class="ic"><use href="#phf-lightning"/></svg>Full amount refunded</span><div class="rp-time">2 mins ago</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec rv" id="composer">
+      <div class="sec-head"><div class="sec-kick">Inbox</div><h2>Composer</h2><p>Reply box. The private note version turns pale yellow so it is never sent by mistake.</p></div>
+      <div class="rp grid2">
+        <div class="rp-card">
+          <div class="rp-composer">
+            <div class="rp-comp-tabs"><span class="ct on"><svg class="ic"><use href="#ph-chat-teardrop-text"/></svg>Chat</span><span class="ct"><svg class="ic"><use href="#ph-lock-simple"/></svg>Private note</span></div>
+            <div class="rp-comp-body">Type a reply, or # for power replies</div>
+            <div class="rp-comp-foot">
+              <div class="rp-comp-tools"><span class="rp-ib plain"><svg class="ic"><use href="#ph-lightning"/></svg></span><span class="rp-ib plain"><svg class="ic"><use href="#ph-hash"/></svg></span><span class="rp-ib plain"><svg class="ic"><use href="#ph-percent"/></svg></span><span class="rp-ib plain"><svg class="ic"><use href="#ph-smiley"/></svg></span><span class="rp-ib plain"><svg class="ic"><use href="#ph-paperclip"/></svg></span></div>
+              <span class="rp-btn pri">Send</span>
+            </div>
+          </div>
+        </div>
+        <div class="rp-card">
+          <div class="rp-composer note">
+            <div class="rp-comp-tabs"><span class="ct"><svg class="ic"><use href="#ph-chat-teardrop-text"/></svg>Chat</span><span class="ct on"><svg class="ic"><use href="#ph-lock-simple"/></svg>Private note</span></div>
+            <div class="rp-comp-body">Only your team will see this</div>
+            <div class="rp-comp-foot">
+              <div class="rp-comp-tools"><span class="rp-ib plain"><svg class="ic"><use href="#ph-lightning"/></svg></span><span class="rp-ib plain"><svg class="ic"><use href="#ph-hash"/></svg></span><span class="rp-ib plain"><svg class="ic"><use href="#ph-percent"/></svg></span><span class="rp-ib plain"><svg class="ic"><use href="#ph-smiley"/></svg></span><span class="rp-ib plain"><svg class="ic"><use href="#ph-paperclip"/></svg></span></div>
+              <span class="rp-btn pri" style="background:var(--rp-wa-t)">Add note</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec rv" id="threadheader">
+      <div class="sec-head"><div class="sec-kick">Inbox</div><h2>Thread Header</h2><p>Subject, tags, assignee and the close and delete actions.</p></div>
+      <div class="rp rp-card">
+        <div class="rp-thead">
+          <span class="ti">I want to exchange items</span>
+          <span class="rp-select"><svg class="ic"><use href="#ph-tag"/></svg>Add tags<svg class="ic"><use href="#ph-caret-down"/></svg></span>
+          <span class="rp-select"><svg class="ic"><use href="#ph-user-circle"/></svg>Unassigned<svg class="ic"><use href="#ph-caret-down"/></svg></span>
+          <span class="rp-ib plain"><svg class="ic"><use href="#ph-check-circle"/></svg></span>
+          <span class="rp-ib plain"><svg class="ic"><use href="#ph-trash"/></svg></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec rv" id="rail">
+      <div class="sec-head"><div class="sec-kick">Inbox</div><h2>Rail</h2><p>The main navigation. Active picks the current area.</p></div>
+      <div class="rp rp-card">
+        <div class="rp-row" style="gap:16px;align-items:flex-start">
+          <div class="rp-rail">
+            <div class="brand">KP</div>
+            <span class="ri"><svg class="ic"><use href="#ph-user"/></svg></span>
+            <span class="ri on"><svg class="ic"><use href="#phf-headset"/></svg></span>
+            <span class="ri"><svg class="ic"><use href="#ph-squares-four"/></svg></span>
+            <span class="sp"></span>
+            <span class="ri"><svg class="ic"><use href="#ph-chart-bar"/></svg></span>
+            <span class="ri"><svg class="ic"><use href="#ph-database"/></svg></span>
+            <span class="ri"><svg class="ic"><use href="#ph-gear-six"/></svg></span>
+          </div>
+          <div class="rp-rail">
+            <div class="brand">KP</div>
+            <span class="ri"><svg class="ic"><use href="#ph-user"/></svg></span>
+            <span class="ri"><svg class="ic"><use href="#ph-headset"/></svg></span>
+            <span class="ri on"><svg class="ic"><use href="#phf-squares-four"/></svg></span>
+            <span class="sp"></span>
+            <span class="ri"><svg class="ic"><use href="#ph-chart-bar"/></svg></span>
+            <span class="ri"><svg class="ic"><use href="#ph-database"/></svg></span>
+            <span class="ri on"><svg class="ic"><use href="#phf-gear-six"/></svg></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec rv" id="sidemenu">
+      <div class="sec-head"><div class="sec-kick">Inbox</div><h2>Side Menu</h2><p>Second level for Analytics and Helpdesk settings.</p></div>
+      <div class="rp rp-card">
+        <div class="rp-sidemenu">
+          <div class="h">Helpdesk</div>
+          <div class="si on">Scenarios</div>
+          <div class="si">Customize messenger</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════ COMPONENTS: ORDERS & CUSTOMERS ══════ -->
+    <div class="group-divider rv"><span>Orders &amp; customers</span><div class="ln"></div><div class="gi">04</div></div>
+    <p class="rv" style="font-family:var(--ff-d);color:var(--muted2);font-size:.95rem;font-weight:500;margin:-.2rem 0 1.5rem;max-width:560px">The commerce side: the customer panel and order windows.</p>
+
+    <section class="sec rv" id="customerheader">
+      <div class="sec-head"><div class="sec-kick">Orders</div><h2>Customer Header</h2><p>Who you are talking to. Richpanel blue in light mode, charcoal in dark.</p></div>
+      <div class="rp rp-card">
+        <div class="rp-custhead">
+          <div class="top"><span class="rp-av av">JS</span><div><div class="nm">Jacob Smith</div><div class="em">jaconsmith@gmail.com</div></div></div>
+          <div class="meta"><span><svg class="ic"><use href="#ph-map-pin"/></svg>Mumbai, Maharashtra</span><span><svg class="ic"><use href="#ph-clock"/></svg>4 mins ago</span></div>
+          <div class="acts"><i><svg class="ic"><use href="#phf-chat-teardrop-text"/></svg></i><i><svg class="ic"><use href="#phf-envelope-simple"/></svg></i><i><svg class="ic"><use href="#phf-phone"/></svg></i><i><svg class="ic"><use href="#phf-notepad"/></svg></i><i><svg class="ic"><use href="#phf-bag"/></svg></i></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec rv" id="sectionheader">
+      <div class="sec-head"><div class="sec-kick">Orders</div><h2>Section Header</h2><p>Opens and closes a group in the customer panel or a window.</p></div>
+      <div class="rp grid2">
+        <div class="rp-card"><div class="rp-sechead"><span class="t">Orders</span><svg class="ic"><use href="#ph-caret-up"/></svg></div></div>
+        <div class="rp-card"><div class="rp-sechead"><span class="t">Orders</span><svg class="ic"><use href="#ph-caret-down"/></svg></div></div>
+      </div>
+    </section>
+
+    <section class="sec rv" id="metric">
+      <div class="sec-head"><div class="sec-kick">Orders</div><h2>Metric</h2><p>Customer value and team numbers. Color says better or worse, the arrow says which way it moved.</p></div>
+      <div class="rp rp-card">
+        <div class="rp-row" style="gap:16px">
+          <div class="rp-metric"><div class="k">Lifetime value</div><div class="v">$23,973</div></div>
+          <div class="rp-metric"><div class="k">Lifetime value</div><div class="v">$23,973</div><div class="d up"><svg class="ic"><use href="#ph-arrow-up-right"/></svg>30% <i>vs 6,570</i></div></div>
+          <div class="rp-metric"><div class="k">Lifetime value</div><div class="v">$23,973</div><div class="d dn"><svg class="ic"><use href="#ph-arrow-down-right"/></svg>30% <i>vs 6,570</i></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec rv" id="ordercard">
+      <div class="sec-head"><div class="sec-kick">Orders</div><h2>Order Card</h2><p>Used in the chat and the customer panel.</p></div>
+      <div class="rp rp-card">
+        <div class="rp-row" style="gap:16px;align-items:flex-start">
+          <div class="rp-order"><div class="oh"><b>Order #2652</b><span class="rp-badge su"><span class="dot"></span>Delivered</span></div><div class="ob"><div><div class="k">Amount</div><div class="v">$3,240</div></div><div><div class="k">Quantity</div><div class="v">4 items</div></div></div><div class="of"><span>Isotak ocean reziseal smock x 2</span><b>$3,240</b></div></div>
+          <div class="rp-order"><div class="oh"><b>Order #2652</b><span class="rp-badge su"><span class="dot"></span>Delivered</span></div><div class="ob"><div><div class="k">Amount</div><div class="v">$3,240</div></div><div><div class="k">Quantity</div><div class="v">4 items</div></div></div><div class="of"><span>Dec 02, 3:00 PM</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec rv" id="listrow">
+      <div class="sec-head"><div class="sec-kick">Orders</div><h2>List Row</h2><p>Power replies, addresses, past conversations and scenarios.</p></div>
+      <div class="rp grid2">
+        <div class="rp-card"><div class="rp-listrow"><div class="t">Cancel last order</div><div class="s">Hi %firstname%</div></div></div>
+        <div class="rp-card"><div class="rp-listrow sel"><div class="t">Cancel last order</div><div class="s">Hi %firstname%</div></div></div>
+      </div>
+    </section>
+
+    <section class="sec rv" id="lineitem">
+      <div class="sec-head"><div class="sec-kick">Orders</div><h2>Line Item</h2><p>Products and sums in an order.</p></div>
+      <div class="rp rp-card">
+        <div class="rp-lines">
+          <div class="rp-lineitem"><span class="th"></span><div class="nm">Isotak ocean reziseal smock x 2<a href="#lineitem">More info</a></div><span class="pr">$3,240.00</span></div>
+          <div class="rp-sumrow"><span>Subtotal</span><span style="color:var(--rp-text);font-weight:600">$3,240.00</span></div>
+          <div class="rp-sumrow total"><span>Total</span><span>$3,240.00</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec rv" id="windowheader">
+      <div class="sec-head"><div class="sec-kick">Orders</div><h2>Window Header</h2><p>Top of every window: orders, refunds, power replies.</p></div>
+      <div class="rp rp-card">
+        <div class="rp-winhead"><div><div class="t">Order #2652 <span class="rp-badge wa"><span class="dot"></span>Processing</span></div><div class="s">4 items, $3,240, Feb 14, 2020, 3:10 AM</div></div><svg class="ic x"><use href="#ph-x"/></svg></div>
+      </div>
+    </section>
+
+    <!-- ══════ COMPONENTS: ANALYTICS & SETTINGS ══════ -->
+    <div class="group-divider rv"><span>Analytics &amp; settings</span><div class="ln"></div><div class="gi">05</div></div>
+    <p class="rv" style="font-family:var(--ff-d);color:var(--muted2);font-size:.95rem;font-weight:500;margin:-.2rem 0 1.5rem;max-width:560px">Reports, help topics and the store messenger.</p>
+
+    <section class="sec rv" id="tablecell">
+      <div class="sec-head"><div class="sec-kick">Analytics</div><h2>Table Cell</h2><p>Build tables from rows of these.</p></div>
+      <div class="rp rp-card">
+        <div class="rp-tablecells">
+          <div class="rp-tc head">Agent</div>
+          <div class="rp-tc">Agent</div>
+          <div class="rp-tc">Agent <span class="g">80%</span></div>
+          <div class="rp-tc">Agent <span class="r">80%</span></div>
+          <div class="rp-tc"><span class="rp-bar-mini"><i></i></span>80%</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec rv" id="barchart">
+      <div class="sec-head"><div class="sec-kick">Analytics</div><h2>Bar Chart</h2><p>Up to three series. Colors stay in this order: orange, blue, green.</p></div>
+      <div class="rp rp-card">
+        <div class="rp-chart">
+          <div class="rp-legend"><span><span class="dot" style="background:#e56b1f"></span>Created</span><span><span class="dot" style="background:#3b94ff"></span>Replied</span><span><span class="dot" style="background:#00856a"></span>Closed</span></div>
+          <div class="rp-plot">
+            <div class="rp-yaxis"><span>500</span><span>400</span><span>300</span><span>200</span><span>100</span><span>0</span></div>
+            <div class="rp-bars">
+              <div class="rp-daygroup"><div class="rp-triplet"><i style="height:90%;background:#e56b1f"></i><i style="height:58%;background:#3b94ff"></i><i style="height:28%;background:#00856a"></i></div><div class="dl">Nov 27</div></div>
+              <div class="rp-daygroup"><div class="rp-triplet"><i style="height:84%;background:#e56b1f"></i><i style="height:37%;background:#3b94ff"></i><i style="height:37%;background:#00856a"></i></div><div class="dl">Nov 28</div></div>
+              <div class="rp-daygroup"><div class="rp-triplet"><i style="height:58%;background:#e56b1f"></i><i style="height:40%;background:#3b94ff"></i><i style="height:41%;background:#00856a"></i></div><div class="dl">Nov 29</div></div>
+              <div class="rp-daygroup"><div class="rp-triplet"><i style="height:67%;background:#e56b1f"></i><i style="height:53%;background:#3b94ff"></i><i style="height:32%;background:#00856a"></i></div><div class="dl">Nov 30</div></div>
+              <div class="rp-daygroup"><div class="rp-triplet"><i style="height:67%;background:#e56b1f"></i><i style="height:50%;background:#3b94ff"></i><i style="height:37%;background:#00856a"></i></div><div class="dl">Dec 1</div></div>
+              <div class="rp-daygroup"><div class="rp-triplet"><i style="height:90%;background:#e56b1f"></i><i style="height:42%;background:#3b94ff"></i><i style="height:18%;background:#00856a"></i></div><div class="dl">Dec 2</div></div>
+              <div class="rp-daygroup"><div class="rp-triplet"><i style="height:67%;background:#e56b1f"></i><i style="height:52%;background:#3b94ff"></i><i style="height:30%;background:#00856a"></i></div><div class="dl">Dec 3</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec rv" id="scenario">
+      <div class="sec-head"><div class="sec-kick">Analytics</div><h2>Scenario Card</h2><p>A help topic customers can pick. Open shows its options.</p></div>
+      <div class="rp rp-card">
+        <div class="rp-row col" style="gap:18px">
+          <div class="rp-scenario">
+            <div class="rp-scen-head"><div class="tile"><svg class="ic"><use href="#ph-bag"/></svg></div><div class="tx"><b>Order scenario</b><p>Let customers find information and manage their orders</p></div><span class="rp-toggle on"></span><svg class="ic cv"><use href="#ph-caret-down"/></svg></div>
+          </div>
+          <div class="rp-scenario">
+            <div class="rp-scen-head"><div class="tile"><svg class="ic"><use href="#ph-bag"/></svg></div><div class="tx"><b>Order scenario</b><p>Let customers find information and manage their orders</p></div><span class="rp-toggle on"></span><svg class="ic cv"><use href="#ph-caret-up"/></svg></div>
+            <div class="rp-scen-sub"><svg class="ic drag"><use href="#ph-dots-six-vertical"/></svg><span class="t">I want to reorder some items</span><svg class="ic"><use href="#ph-pencil-simple"/></svg><svg class="ic"><use href="#ph-trash"/></svg></div>
+            <div class="rp-scen-sub"><svg class="ic drag"><use href="#ph-dots-six-vertical"/></svg><span class="t">Where is my order?</span><svg class="ic"><use href="#ph-pencil-simple"/></svg><svg class="ic"><use href="#ph-trash"/></svg></div>
+            <div class="rp-scen-foot"><svg class="ic"><use href="#ph-plus"/></svg>Order scenario</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec rv" id="messenger">
+      <div class="sec-head"><div class="sec-kick">Analytics</div><h2>Messenger Preview</h2><p>What customers see on the store.</p></div>
+      <div class="rp rp-card">
+        <div class="rp-phone">
+          <div class="mh"><svg class="ic bk"><use href="#ph-caret-left"/></svg><div class="avs"><i></i><i style="background:#b5856a"></i><i style="background:#6a7fb5"></i></div><div><div class="ti">Richpanel</div><div class="dt">Dec 02, 3:00 PM</div></div></div>
+          <div class="bc"><svg class="ic"><use href="#ph-house"/></svg><svg class="ic"><use href="#ph-caret-right"/></svg> Help with this order</div>
+          <div class="card">
+            <div class="ch">Help with this order</div>
+            <div class="opt">I want to reorder some items<svg class="ic"><use href="#ph-caret-right"/></svg></div>
+            <div class="opt">Where is my order?<svg class="ic"><use href="#ph-caret-right"/></svg></div>
+            <div class="opt">Item related issues<svg class="ic"><use href="#ph-caret-right"/></svg></div>
+            <div class="opt">I want to return some items<svg class="ic"><use href="#ph-caret-right"/></svg></div>
+          </div>
+          <div class="pf">Powered by <b>Richpanel</b></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <div class="foot-note">A design-system case study — rebuilt spec-faithful by Kapil Singh.</div>
+  <div class="foot-links"><a href="index.html">← Portfolio</a><a href="https://www.linkedin.com/in/kapilbsingh/" target="_blank" rel="noopener">LinkedIn</a></div>
+  <div class="foot-copy">© 2026 · New Delhi, India</div>
+</footer>
+
+<script>
+const cd=document.getElementById('cd'),cr=document.getElementById('cr');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cd.style.transform=`translate(${mx-3.5}px,${my-3.5}px)`;});
+(function tick(){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;cr.style.transform=`translate(${rx-15}px,${ry-15}px)`;requestAnimationFrame(tick);})();
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:0.08,rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+// scrollspy for sidebar
+const links=[...document.querySelectorAll('.side-link')];
+const ids=links.map(a=>a.getAttribute('href').slice(1));
+const spy=new IntersectionObserver(es=>{
+  es.forEach(e=>{if(e.isIntersecting){const id=e.target.id;links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+id));}});
+},{rootMargin:'-20% 0px -70% 0px',threshold:0});
+ids.forEach(id=>{const el=document.getElementById(id);if(el)spy.observe(el);});
+
+/* ── live components: let the user actually try them ── */
+const CHK='<svg class="ic"><use href="#ph-check"/></svg>';
+document.addEventListener('click',e=>{
+  // checkbox
+  const chk=e.target.closest('.rp-check');
+  if(chk){chk.classList.toggle('on');chk.innerHTML=chk.classList.contains('on')?CHK:'';return;}
+  // radio (grouped within its card)
+  const rad=e.target.closest('.rp-radio');
+  if(rad){rad.closest('.rp-card').querySelectorAll('.rp-radio').forEach(r=>r.classList.remove('on'));rad.classList.add('on');return;}
+  // toggle
+  const tg=e.target.closest('.rp-toggle');
+  if(tg){tg.classList.toggle('on');return;}
+  // underline tab
+  const tab=e.target.closest('.rp-tab');
+  if(tab){tab.parentElement.querySelectorAll('.rp-tab').forEach(t=>t.classList.remove('on'));tab.classList.add('on');return;}
+  // segmented control
+  const seg=e.target.closest('.rp-seg b');
+  if(seg){seg.parentElement.querySelectorAll('b').forEach(x=>x.classList.remove('on'));seg.classList.add('on');return;}
+  // composer: switch Chat / Private note on the same box
+  const ct=e.target.closest('.rp-comp-tabs .ct');
+  if(ct){
+    const comp=ct.closest('.rp-composer');
+    const isNote=ct.textContent.trim().indexOf('Private')>-1;
+    comp.querySelectorAll('.ct').forEach(t=>t.classList.remove('on'));ct.classList.add('on');
+    comp.classList.toggle('note',isNote);
+    const body=comp.querySelector('.rp-comp-body'),btn=comp.querySelector('.rp-btn');
+    if(isNote){body.textContent='Only your team will see this';btn.textContent='Add note';btn.style.background='var(--rp-wa-t)';}
+    else{body.textContent='Type a reply, or # for power replies';btn.textContent='Send';btn.style.background='';}
+    return;
+  }
+  // section header accordion (flip caret)
+  const sh=e.target.closest('.rp-sechead');
+  if(sh){const u=sh.querySelector('use');const up=u.getAttribute('href')==='#ph-caret-up';u.setAttribute('href',up?'#ph-caret-down':'#ph-caret-up');return;}
+  // scenario card expand / collapse
+  const cv=e.target.closest('.rp-scen-head .cv');
+  if(cv){const sc=cv.closest('.rp-scenario'),u=cv.querySelector('use'),up=u.getAttribute('href')==='#ph-caret-up';u.setAttribute('href',up?'#ph-caret-down':'#ph-caret-up');sc.querySelectorAll('.rp-scen-sub,.rp-scen-foot').forEach(x=>x.style.display=up?'none':'');return;}
+  // menu: pick a row
+  const it=e.target.closest('.rp-menu .it');
+  if(it&&!it.classList.contains('dan')){it.parentElement.querySelectorAll('.it').forEach(x=>{if(!x.classList.contains('dan'))x.classList.remove('on');});it.classList.add('on');return;}
+  // text field focus ring on click
+  const inp=e.target.closest('.rp-input');
+  document.querySelectorAll('.rp-input.__f').forEach(x=>x.classList.remove('__f'));
+  if(inp&&!inp.classList.contains('dis')){inp.classList.add('__f');return;}
+  // toast: dismiss on action, then bring it back so it can be tried again
+  const act=e.target.closest('.rp-toast .act');
+  if(act){const t=act.closest('.rp-toast');t.style.opacity='0';t.style.transform='translateY(-8px)';setTimeout(()=>{t.style.opacity='';t.style.transform='';},1200);return;}
+});
+</script>
+</body>
+</html>
